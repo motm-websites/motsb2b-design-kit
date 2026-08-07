@@ -52,13 +52,13 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="px-6 pb-10 md:px-8">
-      <div className="mx-auto w-full max-w-[1200px] border-t border-[var(--border-soft)] pt-14">
+    <footer className="bg-[var(--bg-light)] px-6 pb-10 md:px-8">
+      <div className="mx-auto w-full max-w-[1200px] border-t border-[var(--border-on-light)] pt-14">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-2.5">
-              <span className="size-2.5 rounded-full bg-accent glow-accent" />
-              <span className="text-[0.95rem] font-semibold tracking-[-0.02em] text-text">
+              <span className="size-2.5 rounded-full bg-accent" />
+              <span className="text-[1rem] font-bold tracking-[-0.03em] text-text">
                 MOTSB2B
               </span>
             </div>
