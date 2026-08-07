@@ -16,6 +16,7 @@ import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ModelComparisonRouteImport } from './routes/model-comparison'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
@@ -70,6 +71,11 @@ const ModelComparisonRoute = ModelComparisonRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
@@ -255,6 +263,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/model-comparison'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/model-comparison'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/model-comparison'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
@@ -374,6 +386,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ModelComparisonRoute: typeof ModelComparisonRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   IndustriesB2bTechnologySaasRoute: typeof IndustriesB2bTechnologySaasRoute
   IndustriesElectronicsElectricalsRoute: typeof IndustriesElectronicsElectricalsRoute
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -598,6 +618,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ModelComparisonRoute: ModelComparisonRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   IndustriesB2bTechnologySaasRoute: IndustriesB2bTechnologySaasRoute,
   IndustriesElectronicsElectricalsRoute: IndustriesElectronicsElectricalsRoute,

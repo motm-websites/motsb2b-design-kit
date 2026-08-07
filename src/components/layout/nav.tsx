@@ -12,7 +12,7 @@ const NAV_LINKS: NavLink[] = [
   { label: "Industries", href: "/industries" },
   {
     label: "Resources",
-    href: "/resources",
+    href: "/case-studies",
     children: [
       { label: "Case Studies", href: "/case-studies" },
       { label: "Model Comparison", href: "/model-comparison" },
@@ -23,7 +23,7 @@ const NAV_LINKS: NavLink[] = [
     label: "About",
     href: "/about",
     children: [
-      { label: "Our Team", href: "/about/team" },
+      { label: "Our Team", href: "/about#team" },
       { label: "Careers", href: "/careers" },
     ],
   },
