@@ -68,25 +68,21 @@ export function Footer() {
 
             <div className="flex flex-col gap-3 text-sm">
               <a
-                href="mailto:hello@motsb2b.com"
+                href="mailto:hello@motm.tech"
                 className="flex items-center gap-2.5 text-text-body transition-colors hover:text-text"
               >
-                <Mail className="size-4 text-accent" /> hello@motsb2b.com
+                <Mail className="size-4 text-accent" /> hello@motm.tech
               </a>
               <a
-                href="tel:+910000000000"
+                href="tel:+918885831688"
                 className="flex items-center gap-2.5 text-text-body transition-colors hover:text-text"
               >
-                <Phone className="size-4 text-accent" /> +91 00000 00000
+                <Phone className="size-4 text-accent" /> +91 8885831688
               </a>
               <span className="flex items-start gap-2.5 text-text-body">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
-                [REPLACE — office address]
+                Pune-Nagar Road, Wagholi, Pune-412207
               </span>
-            </div>
-
-            <div className="glass-card flex h-40 items-center justify-center p-4 text-center text-xs text-text-muted">
-              [REPLACE — Google Map embed slot]
             </div>
           </div>
 

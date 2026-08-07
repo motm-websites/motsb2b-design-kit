@@ -17,6 +17,7 @@ import {
   Target,
   Wrench,
 } from "lucide-react";
+import { CASE_STUDIES, TESTIMONIALS } from "@/content/proof";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ProcessStrip } from "@/components/layout/process-strip";
@@ -25,7 +26,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
-import { Placeholder } from "@/components/ui/placeholder";
+import { TrustStrip } from "@/components/layout/trust-strip";
+import { INSIGHT_POSTS } from "@/content/insights";
 import {
   Accordion,
   AccordionContent,
@@ -36,18 +38,52 @@ import heroPipeline from "@/assets/hero-pipeline.jpg";
 
 const FAQS = [
   {
-    q: "[REPLACE] How long does it take to start seeing qualified B2B leads?",
-    a: "[REPLACE] Most engagements begin outreach within two to three weeks of kickoff, after ICP definition and prospect list build are signed off.",
+    q: "What is B2B lead generation?",
+    a: "B2B lead generation is the process of identifying, reaching and qualifying companies that may need your product or service. A complete programme includes market selection, account research, decision-maker mapping, outreach, qualification and follow-up — not just sharing contact data.",
   },
   {
-    q: "[REPLACE] Which industries do you run lead generation for?",
-    a: "[REPLACE] We focus on manufacturing, industrial engineering, energy, electronics, industrial services and B2B technology across India.",
+    q: "How is MOTSB2B different from a database provider?",
+    a: "A database gives you contacts. We build pipeline. We research accounts, personalize outreach, qualify interest, and hand your team meetings that are actually ready for a sales conversation.",
   },
   {
-    q: "[REPLACE] How is a qualified lead or meeting defined?",
-    a: "[REPLACE] Qualification criteria are agreed with you before launch, covering company profile, decision-maker seniority, budget signals and stated intent.",
+    q: "Which industries does MOTSB2B serve?",
+    a: "We focus on manufacturing, engineering, industrial, energy, electronics, packaging, professional services, and B2B technology companies with complex, multi-stakeholder sales.",
+  },
+  {
+    q: "How soon can we expect results?",
+    a: "Setup and research take the first few weeks. Most engagements begin generating qualified conversations within the first 30–90 days, depending on market and targeting.",
+  },
+  {
+    q: "Do you work with our existing sales team?",
+    a: "Yes. We operate as an extension of your team — we generate and qualify opportunities, and hand them over for your team to close.",
   },
 ];
+
+const WHY_POINTS = [
+  {
+    Icon: Factory,
+    title: "Industrial & Technical Understanding",
+    body: "We speak the language of engineers, procurement, and technical buyers, not generic sales scripts.",
+  },
+  {
+    Icon: Layers,
+    title: "One Accountable System",
+    body: "Research, outreach, qualification, and reporting run as a single connected process, not disconnected tasks.",
+  },
+  {
+    Icon: Cpu,
+    title: "Human + AI-Enabled Execution",
+    body: "Automation adds speed and consistency while human judgment protects relevance and quality.",
+  },
+  {
+    Icon: CalendarCheck,
+    title: "Weekly Accountability",
+    body: "Targeting, activity, meetings, and next actions are reviewed with you every week.",
+  },
+];
+
+
+
 
 const SERVICES = [
   {
@@ -195,9 +231,11 @@ function Home() {
             </Rise>
             <Rise>
               <h1 className="max-w-2xl text-balance text-[clamp(2.25rem,3.6vw,3.5rem)]">
-                Build a Predictable Sales Pipeline with Targeted B2B Lead Generation and Sales
+                Build a Predictable Sales Pipeline with{" "}
+                <span className="text-accent">Targeted B2B Lead Generation</span> and Sales
                 Execution Across India
               </h1>
+
             </Rise>
             <Rise>
               <Button variant="primary" size="pillLg" asChild>
@@ -223,65 +261,26 @@ function Home() {
         </Section>
 
         {/* Trust badge strip */}
-        <section className="px-6 pb-[clamp(3rem,6vw,5rem)] md:px-8">
-          <div className="mx-auto w-full max-w-[1200px]">
-            <GlassCard className="grid gap-6 p-6 md:grid-cols-3 md:items-center" hover={false}>
-              <div className="flex flex-col gap-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
-                  Clients
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {[1, 2, 3, 4].map((i) => (
-                    <span
-                      key={i}
-                      className="flex h-9 w-24 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[0.65rem] uppercase tracking-[0.1em] text-text-muted"
-                    >
-                      Logo
-                    </span>
-                  ))}
-                </div>
-                <span className="text-xs text-text-muted">[REPLACE — client logos]</span>
-              </div>
+        <TrustStrip />
 
-              <div className="flex flex-col gap-2 md:border-l md:border-[var(--border-soft)] md:pl-8">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
-                  Our Experts
-                </span>
-                <span className="text-3xl font-semibold tracking-[-0.02em] text-text">[00]+</span>
-                <span className="text-xs text-text-muted">[REPLACE — expert count]</span>
-              </div>
 
-              <div className="flex flex-col gap-3 md:border-l md:border-[var(--border-soft)] md:pl-8">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
-                  Industries We Worked
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {["Manufacturing", "Energy", "Electronics", "SaaS"].map((i) => (
-                    <span
-                      key={i}
-                      className="rounded-full border border-[var(--border-soft)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-text-body"
-                    >
-                      {i}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </GlassCard>
-          </div>
-        </section>
-
-        {/* 2 — existing landing content slot */}
-        <Section>
+        {/* 2 — WHY IT MATTERS */}
+        <Section innerClassName="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Why it matters"
+            title="Most B2B Companies Don't Lack Effort — They Lack a System"
+          />
           <Rise>
-            <GlassCard className="p-10" hover={false}>
-              <h2 className="text-[1.75rem]">Section 2 — existing landing content</h2>
-              <Placeholder
-                className="mt-6"
-                label="Existing Section 2 landing content — paste here"
-              />
-            </GlassCard>
+            <p className="max-w-3xl text-[1.0625rem] text-text-body">
+              Sales teams stay busy, but pipeline stays unpredictable. Leads arrive in bursts,
+              follow-ups slip, and good opportunities go cold in long buying cycles. MOTSB2B
+              replaces scattered activity with one accountable execution system — from choosing the
+              right accounts to booking qualified meetings — so growth becomes repeatable instead of
+              accidental.
+            </p>
           </Rise>
         </Section>
+
 
         {/* 3 — SERVICES */}
         <Section innerClassName="flex flex-col gap-12">
@@ -335,20 +334,21 @@ function Home() {
           <SectionHeading eyebrow="The difference" title="Why MOTSB2B" />
           <Rise>
             <GlassCard className="grid gap-6 p-8 md:grid-cols-2" hover={false}>
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex gap-4">
+              {WHY_POINTS.map(({ Icon, title, body }) => (
+                <div key={title} className="flex gap-4">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
-                    <span className="size-2 rounded-full bg-accent glow-accent" />
+                    <Icon className="size-4 text-accent glow-accent" />
                   </span>
-                  <Placeholder
-                    className="w-full items-start text-left"
-                    label={`Why MOTSB2B point ${i} — icon + short point from current landing page`}
-                  />
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-[1.0625rem]">{title}</h3>
+                    <p className="text-sm text-text-body">{body}</p>
+                  </div>
                 </div>
               ))}
             </GlassCard>
           </Rise>
         </Section>
+
 
         {/* 7 — CASE STUDIES */}
         <Section innerClassName="flex flex-col gap-12">
@@ -358,21 +358,24 @@ function Home() {
             sub="Selected engagements and the pipeline they produced."
           />
           <div className="grid gap-5 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i}>
+            {CASE_STUDIES.map((cs) => (
+              <Rise key={cs.title}>
                 <a href="/case-studies" className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/10] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
-                      [REPLACE — thumbnail]
-                    </div>
-                    <span className="text-3xl font-semibold tracking-[-0.02em] text-text">
-                      [Metric]
-                    </span>
-                    <Placeholder
-                      className="items-start text-left"
-                      label={`Case study ${i} — title and outcome`}
+                    <img
+                      src={cs.image}
+                      loading="lazy"
+                      width={800}
+                      height={500}
+                      alt={cs.alt}
+                      className="aspect-[16/10] w-full rounded-[14px] object-cover"
                     />
-                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm text-accent">
+                    <span className="text-3xl font-semibold tracking-[-0.02em] text-text">
+                      {cs.metric}
+                    </span>
+                    <h3 className="text-[1.15rem]">{cs.title}</h3>
+                    <p className="text-sm text-text-body">{cs.body}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-accent">
                       View case studies <ArrowRight className="size-3.5" />
                     </span>
                   </GlassCard>
@@ -382,24 +385,27 @@ function Home() {
           </div>
         </Section>
 
+
         {/* 8 — LATEST INSIGHTS */}
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading eyebrow="Reading" title="Latest Insights" />
           <div className="grid gap-5 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i}>
-                <a href="/insights" className="block h-full">
+            {INSIGHT_POSTS.slice(0, 3).map((post, i) => (
+              <Rise key={post.slug}>
+                <a href={`/insights/${post.slug}`} className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/9] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
-                      [REPLACE — post thumbnail]
-                    </div>
-                    <span className="text-xs uppercase tracking-[0.14em] text-text-muted">
-                      [Date]
-                    </span>
-                    <Placeholder
-                      className="items-start text-left"
-                      label={`Insight ${i} — post title`}
+                    <img
+                      src={`/insight-thumb-${i + 1}.png`}
+                      loading="lazy"
+                      width={800}
+                      height={450}
+                      alt={post.coverAlt}
+                      className="aspect-[16/9] w-full rounded-[14px] object-cover"
                     />
+                    <span className="text-xs uppercase tracking-[0.14em] text-text-muted">
+                      {post.date}
+                    </span>
+                    <h3 className="text-[1.15rem]">{post.title}</h3>
                   </GlassCard>
                 </a>
               </Rise>
@@ -407,32 +413,26 @@ function Home() {
           </div>
         </Section>
 
+
         {/* 9 — CLIENT REVIEWS */}
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading eyebrow="Voices" title="Client Reviews" />
           <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i} className="min-w-[85%] snap-start md:min-w-0">
+            {TESTIMONIALS.map((t) => (
+              <Rise key={t.quote} className="min-w-[85%] snap-start md:min-w-0">
                 <GlassCard className="flex h-full flex-col gap-5 p-7">
                   <Quote className="size-5 text-accent glow-accent" />
-                  <Placeholder
-                    className="items-start text-left"
-                    label={`Testimonial ${i} — quote text`}
-                  />
-                  <div className="mt-auto flex items-center gap-3 pt-2">
-                    <span className="flex size-10 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[0.6rem] text-text-muted">
-                      Logo
-                    </span>
-                    <div className="flex flex-col">
-                      <span className="text-sm font-medium text-text">[Name]</span>
-                      <span className="text-xs text-text-muted">[Company]</span>
-                    </div>
+                  <p className="text-[1.0625rem] text-text-body">&ldquo;{t.quote}&rdquo;</p>
+                  <div className="mt-auto flex flex-col pt-2">
+                    <span className="text-sm font-medium text-text">{t.role}</span>
+                    <span className="text-xs text-text-muted">{t.sector}</span>
                   </div>
                 </GlassCard>
               </Rise>
             ))}
           </div>
         </Section>
+
 
         {/* 10 — FAQs */}
         <Section innerClassName="flex flex-col gap-12">
