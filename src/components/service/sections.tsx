@@ -1,0 +1,272 @@
+import type { ReactNode } from "react";
+import { Section, Rise } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { GlassCard } from "@/components/ui/glass-card";
+import { Pill } from "@/components/ui/pill";
+import { Button } from "@/components/ui/button";
+import { ImageSlot } from "@/components/ui/image-slot";
+import { Placeholder } from "@/components/ui/placeholder";
+import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------- HERO -- */
+
+export function ServiceHero({
+  eyebrow,
+  h1,
+  h2,
+  body,
+  ctaLabel,
+  ctaHref = "/contact",
+  image,
+}: {
+  eyebrow: string;
+  h1: string;
+  h2: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref?: string;
+  image: { caption: string; alt: string; width: number; height: number };
+}) {
+  return (
+    <Section className="pt-[clamp(8rem,14vw,11rem)]" innerClassName="grid items-center gap-12 lg:grid-cols-2">
+      <div className="flex flex-col items-start gap-6">
+        <Rise>
+          <Pill>
+            <span className="size-1.5 rounded-full bg-accent glow-accent" />
+            {eyebrow}
+          </Pill>
+        </Rise>
+        <Rise>
+          <h1 className="text-balance">{h1}</h1>
+        </Rise>
+        <Rise>
+          <h2 className="text-balance text-[1.35rem] font-medium text-text-body md:text-[1.6rem]">
+            {h2}
+          </h2>
+        </Rise>
+        <Rise>
+          <p className="max-w-xl text-[1.0625rem] text-text-body">{body}</p>
+        </Rise>
+        <Rise>
+          <Button variant="primary" size="pill" asChild>
+            <a href={ctaHref}>{ctaLabel}</a>
+          </Button>
+        </Rise>
+      </div>
+      <Rise>
+        <ImageSlot {...image} />
+      </Rise>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------ CHIP ROW -- */
+
+export function ServiceChipRow({
+  title,
+  body,
+  chips,
+}: {
+  title: string;
+  body?: string;
+  chips: string[];
+}) {
+  return (
+    <Section innerClassName="flex flex-col gap-10">
+      <SectionHeading title={title} sub={body} />
+      <Rise>
+        <div className="-mx-6 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
+          <div className="flex min-w-max items-center gap-2.5 md:min-w-0 md:flex-wrap">
+            {chips.map((c, i) => (
+              <div key={c} className="flex items-center gap-2.5">
+                <Pill className="whitespace-nowrap px-4 py-2 text-sm">{c}</Pill>
+                {i < chips.length - 1 ? (
+                  <span className="text-text-muted" aria-hidden>
+                    ·
+                  </span>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Rise>
+    </Section>
+  );
+}
+
+/* --------------------------------------------------------- CARD GRID --- */
+
+export function ServiceCardGrid({
+  title,
+  sub,
+  items,
+  numbered = false,
+  columns = 3,
+}: {
+  title: string;
+  sub?: string;
+  items: { title: string; body: string }[];
+  numbered?: boolean;
+  columns?: 2 | 3;
+}) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} sub={sub} />
+      <div
+        className={cn(
+          "grid gap-5 sm:grid-cols-2",
+          columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+        )}
+      >
+        {items.map((item, i) => (
+          <Rise key={item.title}>
+            <GlassCard className="flex h-full flex-col gap-3 p-7">
+              {numbered ? (
+                <span className="text-xs font-semibold tracking-[0.14em] text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              ) : null}
+              <h3 className="text-[1.1rem]">{item.title}</h3>
+              <p className="text-sm text-text-body">{item.body}</p>
+            </GlassCard>
+          </Rise>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* -------------------------------------------------------- FINAL CTA ---- */
+
+export function ServiceFinalCta({
+  heading,
+  ctaLabel,
+  ctaHref = "/contact",
+}: {
+  heading: string;
+  ctaLabel: string;
+  ctaHref?: string;
+}) {
+  return (
+    <Section>
+      <Rise>
+        <GlassCard
+          hover={false}
+          className="relative overflow-hidden p-10 text-center md:p-16"
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-0 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[120px]"
+          />
+          <div className="relative flex flex-col items-center gap-7">
+            <h2 className="max-w-2xl text-balance">{heading}</h2>
+            <Button variant="primary" size="pill" asChild>
+              <a href={ctaHref}>{ctaLabel}</a>
+            </Button>
+          </div>
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------ CASE STUDIES / QUOTES */
+
+export function ServiceCaseStudies({ title }: { title: string }) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} />
+      <div className="grid gap-5 md:grid-cols-3">
+        {[1, 2, 3].map((i) => (
+          <Rise key={i}>
+            <a href="/case-studies" className="block h-full">
+              <GlassCard className="flex h-full flex-col gap-4 p-5">
+                <ImageSlot
+                  width={800}
+                  height={600}
+                  caption="IMG: case study — upload"
+                  alt="Reviewing campaign results with a client team — Lead Generation — MOTSB2B"
+                />
+                <Placeholder label={`[REPLACE — case study ${i}: title, outcome, no fabricated metrics]`} />
+              </GlassCard>
+            </a>
+          </Rise>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function ServiceTestimonials({ title }: { title: string }) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} />
+      <div className="grid gap-5 md:grid-cols-3">
+        {[1, 2, 3].map((i) => (
+          <Rise key={i}>
+            <GlassCard className="flex h-full flex-col gap-4 p-7">
+              <span className="text-3xl leading-none text-accent" aria-hidden>
+                &ldquo;
+              </span>
+              <Placeholder label={`[REPLACE — client testimonial ${i}: quote, name, company]`} />
+            </GlassCard>
+          </Rise>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------ CLICK-TO-REVEAL SPLIT */
+
+export function ServiceRevealSplit({
+  title,
+  sub,
+  items,
+  active,
+  onSelect,
+}: {
+  title: string;
+  sub?: string;
+  items: { label: string; text: string }[];
+  active: number;
+  onSelect: (i: number) => void;
+}): ReactNode {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} sub={sub} />
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+        <div className="flex flex-col gap-2.5">
+          {items.map((item, i) => (
+            <Rise key={item.label}>
+              <button
+                type="button"
+                onClick={() => onSelect(i)}
+                aria-pressed={active === i}
+                className={cn(
+                  "glass-card glass-hover w-full px-6 py-5 text-left transition-colors duration-200",
+                  active === i && "border-accent/40 bg-accent/[0.09]",
+                )}
+              >
+                <h3
+                  className={cn(
+                    "text-[1.05rem]",
+                    active === i ? "text-accent" : "text-text",
+                  )}
+                >
+                  {item.label}
+                </h3>
+              </button>
+            </Rise>
+          ))}
+        </div>
+        <Rise className="h-full">
+          <GlassCard hover={false} className="flex h-full min-h-[220px] flex-col justify-center gap-4 p-10">
+            <h3 className="text-[1.35rem]">{items[active].label}</h3>
+            <p className="text-[1.0625rem] text-text-body">{items[active].text}</p>
+          </GlassCard>
+        </Rise>
+      </div>
+    </Section>
+  );
+}
