@@ -82,10 +82,8 @@ export function Nav() {
                 </button>
                 {open === l.label ? (
                   <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3">
-                    <div
-                      className="glass-card animate-fade-in border-[var(--border-strong)] bg-[color-mix(in_oklab,var(--bg)_92%,transparent)] p-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_18px_48px_-12px_rgba(0,0,0,0.85)]"
-                      style={{ backdropFilter: "blur(32px) saturate(160%)" }}
-                    >
+                    <div className="animate-fade-in rounded-[16px] border border-[var(--border-on-light)] bg-[var(--bg-light)] p-2 shadow-[0_18px_48px_-18px_rgba(0,0,0,0.25)]">
+
                       {l.children.map((c) => (
                         <a
                           key={c.label}
