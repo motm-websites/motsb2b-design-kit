@@ -16,21 +16,48 @@ const INDUSTRIES = [
   {
     name: "Manufacturing and Industrial Machinery",
     href: "/industries/manufacturing-industrial-machinery",
+    icon: "/industry-icon-manufacturing.png",
   },
   {
     name: "Precision Manufacturing and Engineering",
     href: "/industries/precision-manufacturing-engineering",
+    icon: "/industry-icon-precision-engineering.png",
   },
-  { name: "Pumps, Valves and Compressors", href: "/industries/pumps-valves-compressors" },
-  { name: "Energy and Renewables", href: "/industries/energy-renewables" },
-  { name: "Electronics and Electricals", href: "/industries/electronics-electricals" },
+  {
+    name: "Pumps, Valves and Compressors",
+    href: "/industries/pumps-valves-compressors",
+    icon: "/industry-icon-pumps-valves.png",
+  },
+  {
+    name: "Energy and Renewables",
+    href: "/industries/energy-renewables",
+    icon: "/industry-icon-energy-renewables.png",
+  },
+  {
+    name: "Electronics and Electricals",
+    href: "/industries/electronics-electricals",
+    icon: "/industry-icon-electronics.png",
+  },
   {
     name: "Industrial and Professional Services",
     href: "/industries/industrial-professional-services",
+    icon: "/industry-icon-professional-services.png",
   },
-  { name: "B2B Technology and SaaS", href: "/industries/b2b-technology-saas" },
-  { name: "Packaging Equipment", href: "/industries/packaging-equipment" },
-  { name: "Engineering Products", href: "/industries/engineering-products" },
+  {
+    name: "B2B Technology and SaaS",
+    href: "/industries/b2b-technology-saas",
+    icon: "/industry-icon-technology-saas.png",
+  },
+  {
+    name: "Packaging Equipment",
+    href: "/industries/packaging-equipment",
+    icon: "/industry-icon-packaging.png",
+  },
+  {
+    name: "Engineering Products",
+    href: "/industries/engineering-products",
+    icon: "/industry-icon-engineering-products.png",
+  },
 ];
 
 const ORGANIZATION_SCHEMA = {
