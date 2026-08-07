@@ -6,6 +6,12 @@ import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Placeholder } from "@/components/ui/placeholder";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------- HERO -- */
@@ -271,3 +277,90 @@ export function ServiceRevealSplit({
     </Section>
   );
 }
+
+/* ------------------------------------------------- COMPARISON TABLE ---- */
+
+export function ServiceComparisonTable({
+  title,
+  leftHeader,
+  rightHeader,
+  rows = 5,
+}: {
+  title: string;
+  leftHeader: string;
+  rightHeader: string;
+  rows?: number;
+}) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} />
+      <Rise>
+        <GlassCard hover={false} className="overflow-hidden p-0">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-[var(--border-soft)]">
+                <th className="w-1/2 px-6 py-5 text-sm font-semibold text-text md:px-8">
+                  {leftHeader}
+                </th>
+                <th className="w-1/2 border-l border-[var(--border-soft)] bg-accent/[0.07] px-6 py-5 text-sm font-semibold text-accent md:px-8">
+                  {rightHeader}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: rows }).map((_, i) => (
+                <tr key={i} className="border-b border-[var(--border-soft)] last:border-b-0">
+                  <td className="px-6 py-5 align-top md:px-8">
+                    <Placeholder label={`[REPLACE — comparison point ${i + 1}: generic agencies]`} />
+                  </td>
+                  <td className="border-l border-[var(--border-soft)] bg-accent/[0.03] px-6 py-5 align-top md:px-8">
+                    <Placeholder label={`[REPLACE — comparison point ${i + 1}: our approach]`} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------- FAQS --- */
+
+export function ServiceFaqs({
+  title,
+  items,
+}: {
+  title: string;
+  items: { q: string; a: string }[];
+}) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} />
+      <Rise>
+        <GlassCard hover={false} className="p-6 md:p-8">
+          {items.length ? (
+            <Accordion type="single" collapsible className="w-full">
+              {items.map((f, i) => (
+                <AccordionItem key={f.q} value={`item-${i}`} className="border-[var(--border-soft)]">
+                  <AccordionTrigger className="text-left text-base text-text hover:no-underline">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-text-body">{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {[1, 2, 3, 4].map((i) => (
+                <Placeholder key={i} label={`[REPLACE — FAQ item ${i}: question and answer]`} />
+              ))}
+            </div>
+          )}
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
+

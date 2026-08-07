@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,6 +18,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesB2bAppointmentSettingRoute =
+  ServicesB2bAppointmentSettingRouteImport.update({
+    id: '/services/b2b-appointment-setting',
+    path: '/services/b2b-appointment-setting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesB2bLeadGenerationRoute =
   ServicesB2bLeadGenerationRouteImport.update({
     id: '/services/b2b-lead-generation',
@@ -26,27 +33,37 @@ const ServicesB2bLeadGenerationRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/services/b2b-lead-generation'
+  fullPaths:
+    '/' | '/services/b2b-appointment-setting' | '/services/b2b-lead-generation'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/services/b2b-lead-generation'
-  id: '__root__' | '/' | '/services/b2b-lead-generation'
+  to:
+    '/' | '/services/b2b-appointment-setting' | '/services/b2b-lead-generation'
+  id:
+    | '__root__'
+    | '/'
+    | '/services/b2b-appointment-setting'
+    | '/services/b2b-lead-generation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
 }
 
@@ -57,6 +74,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/b2b-appointment-setting': {
+      id: '/services/b2b-appointment-setting'
+      path: '/services/b2b-appointment-setting'
+      fullPath: '/services/b2b-appointment-setting'
+      preLoaderRoute: typeof ServicesB2bAppointmentSettingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/b2b-lead-generation': {
@@ -71,6 +95,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
 }
 export const routeTree = rootRouteImport
