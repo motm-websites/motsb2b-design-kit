@@ -13,6 +13,8 @@ import {
   ServiceFinalCta,
   ServiceHero,
 } from "@/components/service/sections";
+import { Section, Rise } from "@/components/ui/section";
+import { GlassCard } from "@/components/ui/glass-card";
 
 export function IndustryHero(props: React.ComponentProps<typeof ServiceHero>) {
   return <ServiceHero {...props} />;
