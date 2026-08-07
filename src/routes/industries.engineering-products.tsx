@@ -110,7 +110,9 @@ export const Route = createFileRoute("/industries/engineering-products")({
 
 function EngineeringProductsPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
+      <div className="mesh-bg" aria-hidden />
+      <div className="noise-overlay" aria-hidden />
       <Nav />
       <main>
         <IndustryHero
