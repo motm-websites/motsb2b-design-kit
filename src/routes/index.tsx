@@ -36,18 +36,94 @@ import heroPipeline from "@/assets/hero-pipeline.jpg";
 
 const FAQS = [
   {
-    q: "[REPLACE] How long does it take to start seeing qualified B2B leads?",
-    a: "[REPLACE] Most engagements begin outreach within two to three weeks of kickoff, after ICP definition and prospect list build are signed off.",
+    q: "What is B2B lead generation?",
+    a: "B2B lead generation is the process of identifying, reaching and qualifying companies that may need your product or service. A complete programme includes market selection, account research, decision-maker mapping, outreach, qualification and follow-up — not just sharing contact data.",
   },
   {
-    q: "[REPLACE] Which industries do you run lead generation for?",
-    a: "[REPLACE] We focus on manufacturing, industrial engineering, energy, electronics, industrial services and B2B technology across India.",
+    q: "How is MOTSB2B different from a database provider?",
+    a: "A database gives you contacts. We build pipeline. We research accounts, personalize outreach, qualify interest, and hand your team meetings that are actually ready for a sales conversation.",
   },
   {
-    q: "[REPLACE] How is a qualified lead or meeting defined?",
-    a: "[REPLACE] Qualification criteria are agreed with you before launch, covering company profile, decision-maker seniority, budget signals and stated intent.",
+    q: "Which industries does MOTSB2B serve?",
+    a: "We focus on manufacturing, engineering, industrial, energy, electronics, packaging, professional services, and B2B technology companies with complex, multi-stakeholder sales.",
+  },
+  {
+    q: "How soon can we expect results?",
+    a: "Setup and research take the first few weeks. Most engagements begin generating qualified conversations within the first 30–90 days, depending on market and targeting.",
+  },
+  {
+    q: "Do you work with our existing sales team?",
+    a: "Yes. We operate as an extension of your team — we generate and qualify opportunities, and hand them over for your team to close.",
   },
 ];
+
+const WHY_POINTS = [
+  {
+    Icon: Factory,
+    title: "Industrial & Technical Understanding",
+    body: "We speak the language of engineers, procurement, and technical buyers, not generic sales scripts.",
+  },
+  {
+    Icon: Layers,
+    title: "One Accountable System",
+    body: "Research, outreach, qualification, and reporting run as a single connected process, not disconnected tasks.",
+  },
+  {
+    Icon: Cpu,
+    title: "Human + AI-Enabled Execution",
+    body: "Automation adds speed and consistency while human judgment protects relevance and quality.",
+  },
+  {
+    Icon: CalendarCheck,
+    title: "Weekly Accountability",
+    body: "Targeting, activity, meetings, and next actions are reviewed with you every week.",
+  },
+];
+
+const CASE_STUDIES = [
+  {
+    metric: "40+ qualified meetings",
+    title: "Industrial Machinery Manufacturer Builds a Predictable Pipeline",
+    body: "A mid-sized industrial machinery manufacturer relied heavily on referrals and trade shows. We defined their ideal customer profile, mapped decision-makers across target plants, and ran multi-channel outreach — generating a steady flow of qualified meetings with procurement and technical buyers over the engagement.",
+    image: "/case-study-thumb-1.png",
+    alt: "Reviewing a qualified meetings pipeline — Manufacturing and Industrial Machinery — MOTSB2B",
+  },
+  {
+    metric: "3x reply rate",
+    title: "Engineering Products Supplier Reaches the Right Technical Buyers",
+    body: "An engineering products supplier struggled to get past gatekeepers. By personalizing outreach to engineers and quality teams and validating every contact before contact, we significantly improved response rates and opened conversations with accounts they couldn't previously reach.",
+    image: "/case-study-thumb-2.png",
+    alt: "Personalising outreach to technical buyers — Engineering Products — MOTSB2B",
+  },
+  {
+    metric: "Full sales pipeline in 90 days",
+    title: "B2B SaaS Company Scales Outbound Without Hiring",
+    body: "A B2B SaaS company needed pipeline but wanted to avoid the cost of building an internal SDR team. We deployed an outsourced outreach engine — prospecting, qualifying, and booking demos with high-fit accounts — giving them a working pipeline within the first 90 days.",
+    image: "/case-study-thumb-3.png",
+    alt: "Scaling outbound demos without hiring — B2B Technology and SaaS — MOTSB2B",
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      "They understood our technical buyers better than agencies we'd worked with before. The meetings were genuinely qualified, not just numbers.",
+    role: "Sales Head",
+    sector: "Industrial Manufacturing",
+  },
+  {
+    quote: "For the first time our pipeline feels predictable. We know what's coming and why.",
+    role: "Founder",
+    sector: "Engineering Products",
+  },
+  {
+    quote:
+      "The weekly reporting made everything transparent. We always knew exactly where things stood.",
+    role: "Director",
+    sector: "B2B Technology",
+  },
+];
+
 
 const SERVICES = [
   {
