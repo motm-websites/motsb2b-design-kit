@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
 import { Route as IndustriesElectronicsElectricalsRouteImport } from './routes/industries.electronics-electricals'
 import { Route as IndustriesEnergyRenewablesRouteImport } from './routes/industries.energy-renewables'
 import { Route as IndustriesEngineeringProductsRouteImport } from './routes/industries.engineering-products'
+import { Route as IndustriesIndustrialProfessionalServicesRouteImport } from './routes/industries.industrial-professional-services'
 import { Route as IndustriesManufacturingIndustrialMachineryRouteImport } from './routes/industries.manufacturing-industrial-machinery'
+import { Route as IndustriesPackagingEquipmentRouteImport } from './routes/industries.packaging-equipment'
 import { Route as IndustriesPrecisionManufacturingEngineeringRouteImport } from './routes/industries.precision-manufacturing-engineering'
 import { Route as IndustriesPumpsValvesCompressorsRouteImport } from './routes/industries.pumps-valves-compressors'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
@@ -28,6 +31,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesB2bTechnologySaasRoute =
+  IndustriesB2bTechnologySaasRouteImport.update({
+    id: '/industries/b2b-technology-saas',
+    path: '/industries/b2b-technology-saas',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesElectronicsElectricalsRoute =
   IndustriesElectronicsElectricalsRouteImport.update({
     id: '/industries/electronics-electricals',
@@ -46,10 +55,22 @@ const IndustriesEngineeringProductsRoute =
     path: '/industries/engineering-products',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IndustriesIndustrialProfessionalServicesRoute =
+  IndustriesIndustrialProfessionalServicesRouteImport.update({
+    id: '/industries/industrial-professional-services',
+    path: '/industries/industrial-professional-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndustriesManufacturingIndustrialMachineryRoute =
   IndustriesManufacturingIndustrialMachineryRouteImport.update({
     id: '/industries/manufacturing-industrial-machinery',
     path: '/industries/manufacturing-industrial-machinery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesPackagingEquipmentRoute =
+  IndustriesPackagingEquipmentRouteImport.update({
+    id: '/industries/packaging-equipment',
+    path: '/industries/packaging-equipment',
     getParentRoute: () => rootRouteImport,
   } as any)
 const IndustriesPrecisionManufacturingEngineeringRoute =
@@ -103,10 +124,13 @@ const ServicesSalesOutsourcingRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
   '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/industrial-professional-services': typeof IndustriesIndustrialProfessionalServicesRoute
   '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
+  '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
@@ -118,10 +142,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
   '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/industrial-professional-services': typeof IndustriesIndustrialProfessionalServicesRoute
   '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
+  '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
@@ -134,10 +161,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
   '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/industrial-professional-services': typeof IndustriesIndustrialProfessionalServicesRoute
   '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
+  '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
@@ -151,10 +181,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
     | '/industries/engineering-products'
+    | '/industries/industrial-professional-services'
     | '/industries/manufacturing-industrial-machinery'
+    | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
     | '/services/account-based-marketing'
@@ -166,10 +199,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
     | '/industries/engineering-products'
+    | '/industries/industrial-professional-services'
     | '/industries/manufacturing-industrial-machinery'
+    | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
     | '/services/account-based-marketing'
@@ -181,10 +217,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
     | '/industries/engineering-products'
+    | '/industries/industrial-professional-services'
     | '/industries/manufacturing-industrial-machinery'
+    | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
     | '/services/account-based-marketing'
@@ -197,10 +236,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  IndustriesB2bTechnologySaasRoute: typeof IndustriesB2bTechnologySaasRoute
   IndustriesElectronicsElectricalsRoute: typeof IndustriesElectronicsElectricalsRoute
   IndustriesEnergyRenewablesRoute: typeof IndustriesEnergyRenewablesRoute
   IndustriesEngineeringProductsRoute: typeof IndustriesEngineeringProductsRoute
+  IndustriesIndustrialProfessionalServicesRoute: typeof IndustriesIndustrialProfessionalServicesRoute
   IndustriesManufacturingIndustrialMachineryRoute: typeof IndustriesManufacturingIndustrialMachineryRoute
+  IndustriesPackagingEquipmentRoute: typeof IndustriesPackagingEquipmentRoute
   IndustriesPrecisionManufacturingEngineeringRoute: typeof IndustriesPrecisionManufacturingEngineeringRoute
   IndustriesPumpsValvesCompressorsRoute: typeof IndustriesPumpsValvesCompressorsRoute
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
@@ -218,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/b2b-technology-saas': {
+      id: '/industries/b2b-technology-saas'
+      path: '/industries/b2b-technology-saas'
+      fullPath: '/industries/b2b-technology-saas'
+      preLoaderRoute: typeof IndustriesB2bTechnologySaasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/electronics-electricals': {
@@ -241,11 +290,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesEngineeringProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/industrial-professional-services': {
+      id: '/industries/industrial-professional-services'
+      path: '/industries/industrial-professional-services'
+      fullPath: '/industries/industrial-professional-services'
+      preLoaderRoute: typeof IndustriesIndustrialProfessionalServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/manufacturing-industrial-machinery': {
       id: '/industries/manufacturing-industrial-machinery'
       path: '/industries/manufacturing-industrial-machinery'
       fullPath: '/industries/manufacturing-industrial-machinery'
       preLoaderRoute: typeof IndustriesManufacturingIndustrialMachineryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/packaging-equipment': {
+      id: '/industries/packaging-equipment'
+      path: '/industries/packaging-equipment'
+      fullPath: '/industries/packaging-equipment'
+      preLoaderRoute: typeof IndustriesPackagingEquipmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/precision-manufacturing-engineering': {
@@ -309,11 +372,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  IndustriesB2bTechnologySaasRoute: IndustriesB2bTechnologySaasRoute,
   IndustriesElectronicsElectricalsRoute: IndustriesElectronicsElectricalsRoute,
   IndustriesEnergyRenewablesRoute: IndustriesEnergyRenewablesRoute,
   IndustriesEngineeringProductsRoute: IndustriesEngineeringProductsRoute,
+  IndustriesIndustrialProfessionalServicesRoute:
+    IndustriesIndustrialProfessionalServicesRoute,
   IndustriesManufacturingIndustrialMachineryRoute:
     IndustriesManufacturingIndustrialMachineryRoute,
+  IndustriesPackagingEquipmentRoute: IndustriesPackagingEquipmentRoute,
   IndustriesPrecisionManufacturingEngineeringRoute:
     IndustriesPrecisionManufacturingEngineeringRoute,
   IndustriesPumpsValvesCompressorsRoute: IndustriesPumpsValvesCompressorsRoute,
@@ -329,3 +396,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
