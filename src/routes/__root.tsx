@@ -14,19 +14,25 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
+    <div className="relative flex min-h-screen items-center justify-center px-6">
+      <div className="glass-card relative w-full max-w-xl overflow-hidden p-10 text-center md:p-14">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 size-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[120px]"
+        />
+        <div className="relative flex flex-col items-center gap-5">
+          <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-accent">
+            404
+          </span>
+          <h1 className="text-[clamp(1.9rem,4vw,2.6rem)]">Page not found</h1>
+          <p className="max-w-md text-text-body">
+            The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
+          </p>
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-primary mt-2 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium"
           >
-            Go home
+            Back to home
           </Link>
         </div>
       </div>
@@ -99,6 +105,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "MOTSB2B",
+          url: "/",
+          description:
+            "Targeted B2B lead generation, appointment setting, and sales execution across India.",
+        }),
+      },
     ],
   }),
 
