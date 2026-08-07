@@ -8,6 +8,7 @@ export interface InsightPost {
   date: string;
   dateISO: string;
   coverAlt: string;
+  thumb: string;
   excerpt: string;
   body: Block[];
 }
@@ -22,6 +23,7 @@ export const INSIGHT_POSTS: InsightPost[] = [
     date: "August 7, 2026",
     dateISO: "2026-08-07",
     coverAlt: "Reading a B2B lead generation strategy article — Insights — MOTSB2B",
+    thumb: "/insight-thumb-1.png",
     excerpt:
       "Buying email lists and blasting cold emails feels like lead generation — but it rarely builds pipeline. Here's why the spray-and-pray approach fails for Indian B2B, and the targeted method that actually fills your calendar.",
     body: [
@@ -74,6 +76,7 @@ export const INSIGHT_POSTS: InsightPost[] = [
     date: "August 4, 2026",
     dateISO: "2026-08-04",
     coverAlt: "Reading a B2B sales pipeline framework article — Insights — MOTSB2B",
+    thumb: "/insight-thumb-2.png",
     excerpt:
       "A predictable pipeline isn't luck — it's a system. Here's the 90-day framework we use to take a business from unpredictable, referral-based sales to a steady flow of qualified opportunities.",
     body: [
@@ -128,6 +131,7 @@ export const INSIGHT_POSTS: InsightPost[] = [
     date: "July 30, 2026",
     dateISO: "2026-07-30",
     coverAlt: "Reading an ABM versus lead generation comparison article — Insights — MOTSB2B",
+    thumb: "/insight-thumb-3.png",
     excerpt:
       "Account-based marketing and lead generation get used interchangeably — but they solve different problems. Here's a clear breakdown of when to use each, and why the best B2B growth often needs both.",
     body: [
