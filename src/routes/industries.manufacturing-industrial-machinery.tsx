@@ -139,6 +139,8 @@ function ManufacturingPage() {
           body="Manufacturing and Industrial Machinery Companies face complex B2B buying processes with multiple decision-makers and longer sales cycles. We help manufacturers and engineers generate qualified leads, reach the right accounts, and build a predictable sales pipeline through targeted B2B lead generation, account-based marketing, and data-driven strategies."
           ctaLabel="Get More B2B Manufacturing and Industrial Machinery Opportunities"
           image={{
+            src: "/hero-manufacturing.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: manufacturing hero — upload",

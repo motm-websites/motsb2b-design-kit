@@ -139,6 +139,8 @@ function IndustrialProfessionalServicesPage() {
           body="Industrial and professional services firms win business on trust, expertise, and relationships—but reaching the right decision-makers consistently is a challenge. We help services companies generate qualified leads, build authority in their space, and create a predictable pipeline through targeted outreach, account-based marketing, and digital visibility."
           ctaLabel="Get More Services Opportunities"
           image={{
+            src: "/hero-professional-services.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: industrial professional services hero — upload",

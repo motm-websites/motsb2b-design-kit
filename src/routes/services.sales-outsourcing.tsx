@@ -139,6 +139,8 @@ function SalesOutsourcingPage() {
           body="Building an in-house sales team takes time, budget, and constant management. We give you experienced B2B sales professionals who work as an extension of your business—handling prospecting, qualification, follow-ups, and pipeline management so your team can focus on closing revenue."
           ctaLabel="Build My Sales Engine"
           image={{
+            src: "/hero-sales-outsourcing.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: sales outsourcing graph — upload",

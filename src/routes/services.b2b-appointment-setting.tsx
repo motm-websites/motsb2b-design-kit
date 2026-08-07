@@ -128,6 +128,8 @@ function AppointmentSettingPage() {
           body="We help you book more qualified meetings with the right decision-makers by connecting you with prospects who genuinely match your ideal customer profile. Our targeted outreach and lead qualification process ensure your sales team spends less time chasing unqualified leads and more time having meaningful conversations that drive revenue and long-term business growth."
           ctaLabel="Book Qualified Meetings"
           image={{
+            src: "/hero-appointment-setting.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: appointment setting graph — upload",

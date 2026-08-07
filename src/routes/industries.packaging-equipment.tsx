@@ -136,6 +136,8 @@ function PackagingEquipmentPage() {
           body="Packaging equipment manufacturers sell into diverse, demanding industries—FMCG, pharmaceuticals, food processing, and more—each with its own buyers and requirements. We help you reach these decision-makers, generate qualified leads, and build a predictable pipeline through targeted outreach and account-based strategies."
           ctaLabel="Get More Packaging Opportunities"
           image={{
+            src: "/hero-packaging.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: packaging equipment hero — upload",

@@ -125,6 +125,8 @@ function AccountBasedMarketingPage() {
           body="We help B2B businesses identify, engage, and convert high-value accounts through data-driven account-based marketing strategies."
           ctaLabel="Build Your Account Strategy"
           image={{
+            src: "/hero-abm.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: account based marketing graph — upload",

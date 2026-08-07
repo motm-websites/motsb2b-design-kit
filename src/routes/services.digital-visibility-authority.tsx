@@ -143,6 +143,8 @@ function DigitalVisibilityPage() {
           body="Buyers research long before they reach out. We strengthen your digital presence through SEO, content, and thought leadership—so your brand shows up, builds trust, and attracts qualified inbound demand from the accounts that matter."
           ctaLabel="Grow My Authority"
           image={{
+            src: "/hero-digital-visibility.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: digital visibility graph — upload",

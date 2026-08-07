@@ -132,6 +132,8 @@ function PumpsValvesCompressorsPage() {
           body="We help pumps, valves, and compressor manufacturers connect with the industrial buyers, EPC contractors, and OEMs who drive demand—turning targeted outreach into a steady flow of qualified sales opportunities."
           ctaLabel="Find New Business Opportunities"
           image={{
+            src: "/hero-pumps-valves.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: pumps valves compressors hero — upload",

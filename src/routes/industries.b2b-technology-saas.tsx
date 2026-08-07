@@ -132,6 +132,8 @@ function B2bTechnologySaasPage() {
           body="We help B2B technology and SaaS companies reach the right buyers, book qualified demos, and build a predictable pipeline—combining targeted outreach, ABM, and appointment setting built for fast-moving software sales."
           ctaLabel="Book More Qualified Demos"
           image={{
+            src: "/hero-technology-saas.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: b2b technology saas hero — upload",
