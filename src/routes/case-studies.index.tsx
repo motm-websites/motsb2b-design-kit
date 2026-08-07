@@ -35,7 +35,7 @@ const ITEM_LIST_SCHEMA = {
   })),
 };
 
-export const Route = createFileRoute("/case-studies")({
+export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
       { title: TITLE },
