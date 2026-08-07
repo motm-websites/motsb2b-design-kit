@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
+import { Route as ServicesDigitalVisibilityAuthorityRouteImport } from './routes/services.digital-visibility-authority'
 import { Route as ServicesMarketResearchAccountMappingRouteImport } from './routes/services.market-research-account-mapping'
 import { Route as ServicesSalesOutsourcingRouteImport } from './routes/services.sales-outsourcing'
 
@@ -39,6 +40,12 @@ const ServicesB2bLeadGenerationRoute =
     path: '/services/b2b-lead-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesDigitalVisibilityAuthorityRoute =
+  ServicesDigitalVisibilityAuthorityRouteImport.update({
+    id: '/services/digital-visibility-authority',
+    path: '/services/digital-visibility-authority',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesMarketResearchAccountMappingRoute =
   ServicesMarketResearchAccountMappingRouteImport.update({
     id: '/services/market-research-account-mapping',
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
@@ -65,6 +73,7 @@ export interface FileRoutesByTo {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
@@ -74,6 +83,7 @@ export interface FileRoutesById {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   fileRoutesByTo: FileRoutesByTo
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   id:
@@ -100,6 +112,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   fileRoutesById: FileRoutesById
@@ -109,6 +122,7 @@ export interface RootRouteChildren {
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
   ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
+  ServicesDigitalVisibilityAuthorityRoute: typeof ServicesDigitalVisibilityAuthorityRoute
   ServicesMarketResearchAccountMappingRoute: typeof ServicesMarketResearchAccountMappingRoute
   ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
 }
@@ -143,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesB2bLeadGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/digital-visibility-authority': {
+      id: '/services/digital-visibility-authority'
+      path: '/services/digital-visibility-authority'
+      fullPath: '/services/digital-visibility-authority'
+      preLoaderRoute: typeof ServicesDigitalVisibilityAuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/market-research-account-mapping': {
       id: '/services/market-research-account-mapping'
       path: '/services/market-research-account-mapping'
@@ -165,6 +186,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesAccountBasedMarketingRoute: ServicesAccountBasedMarketingRoute,
   ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
+  ServicesDigitalVisibilityAuthorityRoute:
+    ServicesDigitalVisibilityAuthorityRoute,
   ServicesMarketResearchAccountMappingRoute:
     ServicesMarketResearchAccountMappingRoute,
   ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
@@ -172,3 +195,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
