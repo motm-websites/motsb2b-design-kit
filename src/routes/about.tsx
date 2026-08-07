@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 
-import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
 
 const TITLE = "About MOTSB2B | Your B2B Growth Partner in India";
