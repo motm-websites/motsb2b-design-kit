@@ -357,15 +357,7 @@ export function ServiceComparisonTable({
   );
 }
 
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </GlassCard>
-      </Rise>
-    </Section>
-  );
-}
+
 
 /* ------------------------------------------------------------- FAQS --- */
 
