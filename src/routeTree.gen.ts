@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
 import { Route as IndustriesElectronicsElectricalsRouteImport } from './routes/industries.electronics-electricals'
 import { Route as IndustriesEnergyRenewablesRouteImport } from './routes/industries.energy-renewables'
@@ -19,6 +21,7 @@ import { Route as IndustriesManufacturingIndustrialMachineryRouteImport } from '
 import { Route as IndustriesPackagingEquipmentRouteImport } from './routes/industries.packaging-equipment'
 import { Route as IndustriesPrecisionManufacturingEngineeringRouteImport } from './routes/industries.precision-manufacturing-engineering'
 import { Route as IndustriesPumpsValvesCompressorsRouteImport } from './routes/industries.pumps-valves-compressors'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
@@ -29,6 +32,16 @@ import { Route as ServicesSalesOutsourcingRouteImport } from './routes/services.
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesB2bTechnologySaasRoute =
@@ -85,6 +98,11 @@ const IndustriesPumpsValvesCompressorsRoute =
     path: '/industries/pumps-valves-compressors',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesAccountBasedMarketingRoute =
   ServicesAccountBasedMarketingRouteImport.update({
     id: '/services/account-based-marketing',
@@ -124,6 +142,7 @@ const ServicesSalesOutsourcingRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -139,9 +158,12 @@ export interface FileRoutesByFullPath {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/industries/': typeof IndustriesIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -157,10 +179,13 @@ export interface FileRoutesByTo {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/industries': typeof IndustriesIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -176,11 +201,14 @@ export interface FileRoutesById {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/industries/': typeof IndustriesIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contact'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -196,9 +224,12 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/industries/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contact'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -214,9 +245,12 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/industries'
+    | '/services'
   id:
     | '__root__'
     | '/'
+    | '/contact'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -232,10 +266,13 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/industries/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   IndustriesB2bTechnologySaasRoute: typeof IndustriesB2bTechnologySaasRoute
   IndustriesElectronicsElectricalsRoute: typeof IndustriesElectronicsElectricalsRoute
   IndustriesEnergyRenewablesRoute: typeof IndustriesEnergyRenewablesRoute
@@ -251,6 +288,8 @@ export interface RootRouteChildren {
   ServicesDigitalVisibilityAuthorityRoute: typeof ServicesDigitalVisibilityAuthorityRoute
   ServicesMarketResearchAccountMappingRoute: typeof ServicesMarketResearchAccountMappingRoute
   ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -260,6 +299,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/b2b-technology-saas': {
@@ -325,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesPumpsValvesCompressorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/account-based-marketing': {
       id: '/services/account-based-marketing'
       path: '/services/account-based-marketing'
@@ -372,6 +432,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   IndustriesB2bTechnologySaasRoute: IndustriesB2bTechnologySaasRoute,
   IndustriesElectronicsElectricalsRoute: IndustriesElectronicsElectricalsRoute,
   IndustriesEnergyRenewablesRoute: IndustriesEnergyRenewablesRoute,
@@ -392,6 +453,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesMarketResearchAccountMappingRoute:
     ServicesMarketResearchAccountMappingRoute,
   ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
