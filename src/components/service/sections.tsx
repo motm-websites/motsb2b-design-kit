@@ -321,6 +321,7 @@ export function ServiceComparisonTable({
   rows = 5,
   leftRowLabel,
   rightRowLabel,
+  data,
 }: {
   title: string;
   leftHeader: string;
@@ -328,6 +329,7 @@ export function ServiceComparisonTable({
   rows?: number;
   leftRowLabel?: string;
   rightRowLabel?: string;
+  data?: { left: string; right: string }[];
 }) {
   return (
     <Section innerClassName="flex flex-col gap-12">
@@ -346,16 +348,25 @@ export function ServiceComparisonTable({
               </tr>
             </thead>
             <tbody>
-              {Array.from({ length: rows }).map((_, i) => (
-                <tr key={i} className="border-b border-[var(--border-soft)] last:border-b-0">
-                  <td className="px-6 py-5 align-top md:px-8">
-                    <Placeholder label={`[REPLACE — row ${i + 1}: ${leftRowLabel ?? "generic agencies"}]`} />
-                  </td>
-                  <td className="border-l border-[var(--border-soft)] bg-accent/[0.03] px-6 py-5 align-top md:px-8">
-                    <Placeholder label={`[REPLACE — row ${i + 1}: ${rightRowLabel ?? "our approach"}]`} />
-                  </td>
-                </tr>
-              ))}
+              {data
+                ? data.map((row) => (
+                    <tr key={row.left} className="border-b border-[var(--border-soft)] last:border-b-0">
+                      <td className="px-6 py-5 align-top text-sm text-text md:px-8">{row.left}</td>
+                      <td className="border-l border-[var(--border-soft)] bg-accent/[0.03] px-6 py-5 align-top text-sm text-text-body md:px-8">
+                        {row.right}
+                      </td>
+                    </tr>
+                  ))
+                : Array.from({ length: rows }).map((_, i) => (
+                    <tr key={i} className="border-b border-[var(--border-soft)] last:border-b-0">
+                      <td className="px-6 py-5 align-top md:px-8">
+                        <Placeholder label={`[REPLACE — row ${i + 1}: ${leftRowLabel ?? "generic agencies"}]`} />
+                      </td>
+                      <td className="border-l border-[var(--border-soft)] bg-accent/[0.03] px-6 py-5 align-top md:px-8">
+                        <Placeholder label={`[REPLACE — row ${i + 1}: ${rightRowLabel ?? "our approach"}]`} />
+                      </td>
+                    </tr>
+                  ))}
             </tbody>
           </table>
         </GlassCard>
