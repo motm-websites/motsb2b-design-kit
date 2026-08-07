@@ -84,24 +84,31 @@ function InsightsPage() {
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading title="Latest Posts" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Rise key={i}>
+            {INSIGHT_POSTS.map((post) => (
+              <Rise key={post.slug}>
                 <GlassCard className="flex h-full flex-col gap-5 p-6">
                   <ImageSlot
                     caption="IMG: post cover — upload"
-                    alt="Reading a B2B growth article — Insights — MOTSB2B"
+                    alt={post.coverAlt}
                     width={800}
                     height={500}
                   />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: title]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: date]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: excerpt]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: link]`} />
+                  <h3 className="text-[1.1rem]">{post.title}</h3>
+                  <p className="text-sm text-text-muted">{post.date}</p>
+                  <p className="text-sm text-text-body">{post.excerpt}</p>
+                  <Link
+                    to="/insights/$slug"
+                    params={{ slug: post.slug }}
+                    className="mt-auto text-sm font-medium text-accent"
+                  >
+                    Read more →
+                  </Link>
                 </GlassCard>
               </Rise>
             ))}
           </div>
         </Section>
+
 
         <ServiceFinalCta heading="Build Your B2B Pipeline" ctaLabel="Get a B2B Pipeline" />
       </main>
