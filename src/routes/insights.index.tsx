@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
@@ -6,8 +6,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 import { ImageSlot } from "@/components/ui/image-slot";
-import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
+import { INSIGHT_POSTS } from "@/content/insights";
 
 const TITLE = "B2B Growth Insights | Lead Generation Blog — MOTSB2B";
 const DESCRIPTION =
@@ -28,7 +28,15 @@ const BLOG_SCHEMA = {
   name: "B2B Growth Insights",
   description: DESCRIPTION,
   url: PATH,
-  blogPost: [],
+  blogPost: INSIGHT_POSTS.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.excerpt,
+    datePublished: p.dateISO,
+    url: `/insights/${p.slug}`,
+    author: { "@type": "Organization", name: "MOTSB2B" },
+    publisher: { "@type": "Organization", name: "MOTSB2B" },
+  })),
 };
 
 export const Route = createFileRoute("/insights/")({
