@@ -112,7 +112,9 @@ export const Route = createFileRoute("/industries/electronics-electricals")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -137,6 +139,8 @@ function ElectronicsElectricalsPage() {
           body="Electronics and electricals companies sell into fast-moving, competitive supply chains where reaching the right OEM, procurement, and technical buyers is critical. We help you generate qualified leads, engage high-value accounts, and build a predictable sales pipeline through targeted outreach and data-driven strategies."
           ctaLabel="Get More Electronics Opportunities"
           image={{
+            src: "/hero-electronics.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: electronics electricals hero — upload",

@@ -88,7 +88,9 @@ export const Route = createFileRoute("/industries/precision-manufacturing-engine
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -113,6 +115,8 @@ function PrecisionManufacturingPage() {
           body="Precision manufacturing and engineering firms sell to technically demanding buyers across long, specification-driven purchase cycles. We help you reach the right technical and procurement decision-makers, build a qualified pipeline, and win high-value contracts through targeted lead generation, account-based marketing, and precise market research."
           ctaLabel="Get More Engineering Opportunities"
           image={{
+            src: "/hero-precision-engineering.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: precision engineering hero — upload",

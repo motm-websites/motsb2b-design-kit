@@ -5,7 +5,6 @@ import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
-import { ImageSlot } from "@/components/ui/image-slot";
 import { ServiceFinalCta } from "@/components/service/sections";
 
 const TITLE = "B2B Lead Generation by Industry in India | MOTSB2B";
@@ -17,21 +16,48 @@ const INDUSTRIES = [
   {
     name: "Manufacturing and Industrial Machinery",
     href: "/industries/manufacturing-industrial-machinery",
+    icon: "/industry-icon-manufacturing.png",
   },
   {
     name: "Precision Manufacturing and Engineering",
     href: "/industries/precision-manufacturing-engineering",
+    icon: "/industry-icon-precision-engineering.png",
   },
-  { name: "Pumps, Valves and Compressors", href: "/industries/pumps-valves-compressors" },
-  { name: "Energy and Renewables", href: "/industries/energy-renewables" },
-  { name: "Electronics and Electricals", href: "/industries/electronics-electricals" },
+  {
+    name: "Pumps, Valves and Compressors",
+    href: "/industries/pumps-valves-compressors",
+    icon: "/industry-icon-pumps-valves.png",
+  },
+  {
+    name: "Energy and Renewables",
+    href: "/industries/energy-renewables",
+    icon: "/industry-icon-energy-renewables.png",
+  },
+  {
+    name: "Electronics and Electricals",
+    href: "/industries/electronics-electricals",
+    icon: "/industry-icon-electronics.png",
+  },
   {
     name: "Industrial and Professional Services",
     href: "/industries/industrial-professional-services",
+    icon: "/industry-icon-professional-services.png",
   },
-  { name: "B2B Technology and SaaS", href: "/industries/b2b-technology-saas" },
-  { name: "Packaging Equipment", href: "/industries/packaging-equipment" },
-  { name: "Engineering Products", href: "/industries/engineering-products" },
+  {
+    name: "B2B Technology and SaaS",
+    href: "/industries/b2b-technology-saas",
+    icon: "/industry-icon-technology-saas.png",
+  },
+  {
+    name: "Packaging Equipment",
+    href: "/industries/packaging-equipment",
+    icon: "/industry-icon-packaging.png",
+  },
+  {
+    name: "Engineering Products",
+    href: "/industries/engineering-products",
+    icon: "/industry-icon-engineering-products.png",
+  },
 ];
 
 const ORGANIZATION_SCHEMA = {
@@ -63,7 +89,9 @@ export const Route = createFileRoute("/industries/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -114,12 +142,14 @@ function IndustriesHubPage() {
               <Rise key={item.name}>
                 <a href={item.href} className="block h-full">
                   <GlassCard className="flex h-full items-center gap-4 p-5">
-                    <ImageSlot
+                    <img
+                      src={item.icon}
                       width={64}
                       height={64}
-                      caption="ICON"
-                      alt={`Representing the ${item.name} sector — ${item.name} — MOTSB2B`}
-                      className="size-16 shrink-0 gap-0 p-2 text-[0.55rem]"
+                      loading="lazy"
+                      alt=""
+                      aria-hidden
+                      className="size-16 shrink-0 rounded-[12px] object-contain"
                     />
                     <span className="text-sm font-medium text-text">{item.name}</span>
                   </GlassCard>

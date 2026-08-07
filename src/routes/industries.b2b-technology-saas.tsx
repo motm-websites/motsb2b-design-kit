@@ -107,7 +107,9 @@ export const Route = createFileRoute("/industries/b2b-technology-saas")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -132,6 +134,8 @@ function B2bTechnologySaasPage() {
           body="We help B2B technology and SaaS companies reach the right buyers, book qualified demos, and build a predictable pipeline—combining targeted outreach, ABM, and appointment setting built for fast-moving software sales."
           ctaLabel="Book More Qualified Demos"
           image={{
+            src: "/hero-technology-saas.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: b2b technology saas hero — upload",

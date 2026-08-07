@@ -118,7 +118,9 @@ export const Route = createFileRoute("/services/digital-visibility-authority")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -143,6 +145,8 @@ function DigitalVisibilityPage() {
           body="Buyers research long before they reach out. We strengthen your digital presence through SEO, content, and thought leadership—so your brand shows up, builds trust, and attracts qualified inbound demand from the accounts that matter."
           ctaLabel="Grow My Authority"
           image={{
+            src: "/hero-digital-visibility.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: digital visibility graph — upload",

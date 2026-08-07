@@ -113,7 +113,9 @@ export const Route = createFileRoute("/services/market-research-account-mapping"
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -138,6 +140,8 @@ function MarketResearchPage() {
           body="Growth starts with knowing exactly who to target. We research your market, map high-value accounts, and identify the decision-makers who matter—so your sales and marketing efforts focus only on the opportunities most likely to convert."
           ctaLabel="Map My Market"
           image={{
+            src: "/hero-market-research.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: market research graph — upload",

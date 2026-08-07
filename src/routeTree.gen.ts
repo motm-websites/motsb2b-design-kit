@@ -12,12 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareersRouteImport } from './routes/careers'
-import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ModelComparisonRouteImport } from './routes/model-comparison'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
 import { Route as IndustriesElectronicsElectricalsRouteImport } from './routes/industries.electronics-electricals'
@@ -53,11 +54,6 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CaseStudiesRoute = CaseStudiesRouteImport.update({
-  id: '/case-studies',
-  path: '/case-studies',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -81,6 +77,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
+  id: '/case-studies/',
+  path: '/case-studies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
+  id: '/case-studies/$slug',
+  path: '/case-studies/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
@@ -198,12 +204,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -228,12 +235,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/case-studies': typeof CaseStudiesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -259,12 +267,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -281,6 +289,7 @@ export interface FileRoutesById {
   '/services/digital-visibility-authority': typeof ServicesDigitalVisibilityAuthorityRoute
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -291,12 +300,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/case-studies'
     | '/contact'
     | '/model-comparison'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -313,6 +322,7 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/case-studies/'
     | '/industries/'
     | '/insights/'
     | '/services/'
@@ -321,12 +331,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/case-studies'
     | '/contact'
     | '/model-comparison'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -343,6 +353,7 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/case-studies'
     | '/industries'
     | '/insights'
     | '/services'
@@ -351,12 +362,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
-    | '/case-studies'
     | '/contact'
     | '/model-comparison'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -373,6 +384,7 @@ export interface FileRouteTypes {
     | '/services/digital-visibility-authority'
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
+    | '/case-studies/'
     | '/industries/'
     | '/insights/'
     | '/services/'
@@ -382,12 +394,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
-  CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
   ModelComparisonRoute: typeof ModelComparisonRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   IndustriesB2bTechnologySaasRoute: typeof IndustriesB2bTechnologySaasRoute
   IndustriesElectronicsElectricalsRoute: typeof IndustriesElectronicsElectricalsRoute
   IndustriesEnergyRenewablesRoute: typeof IndustriesEnergyRenewablesRoute
@@ -404,6 +416,7 @@ export interface RootRouteChildren {
   ServicesDigitalVisibilityAuthorityRoute: typeof ServicesDigitalVisibilityAuthorityRoute
   ServicesMarketResearchAccountMappingRoute: typeof ServicesMarketResearchAccountMappingRoute
   ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
+  CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -430,13 +443,6 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/case-studies': {
-      id: '/case-studies'
-      path: '/case-studies'
-      fullPath: '/case-studies'
-      preLoaderRoute: typeof CaseStudiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -472,6 +478,20 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/': {
+      id: '/case-studies/'
+      path: '/case-studies'
+      fullPath: '/case-studies/'
+      preLoaderRoute: typeof CaseStudiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/$slug': {
+      id: '/case-studies/$slug'
+      path: '/case-studies/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof CaseStudiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/': {
@@ -614,12 +634,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
-  CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
   ModelComparisonRoute: ModelComparisonRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   IndustriesB2bTechnologySaasRoute: IndustriesB2bTechnologySaasRoute,
   IndustriesElectronicsElectricalsRoute: IndustriesElectronicsElectricalsRoute,
   IndustriesEnergyRenewablesRoute: IndustriesEnergyRenewablesRoute,
@@ -641,6 +661,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesMarketResearchAccountMappingRoute:
     ServicesMarketResearchAccountMappingRoute,
   ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
+  CaseStudiesIndexRoute: CaseStudiesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

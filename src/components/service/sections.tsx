@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { CASE_STUDIES, TESTIMONIALS } from "@/content/proof";
 import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -32,7 +32,7 @@ export function ServiceHero({
   body: string;
   ctaLabel: string;
   ctaHref?: string;
-  image: { caption: string; alt: string; width: number; height: number };
+  image: ComponentProps<typeof ImageSlot>;
 }) {
   return (
     <Section className="pt-[clamp(8rem,14vw,11rem)]" innerClassName="grid items-center gap-12 lg:grid-cols-2">

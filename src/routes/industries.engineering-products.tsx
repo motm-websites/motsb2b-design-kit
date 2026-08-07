@@ -95,7 +95,9 @@ export const Route = createFileRoute("/industries/engineering-products")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -120,6 +122,8 @@ function EngineeringProductsPage() {
           body="Engineering products companies need a steady pipeline of qualified B2B buyers to grow. Our solutions help manufacturers and suppliers generate qualified leads, engage target accounts, and accelerate sales through lead generation, ABM, appointment setting, and sales outsourcing."
           ctaLabel="Find New Business Opportunities"
           image={{
+            src: "/hero-engineering-products.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: engineering products hero — upload",

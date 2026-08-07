@@ -132,7 +132,9 @@ export const Route = createFileRoute("/services/b2b-lead-generation")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -157,6 +159,8 @@ function LeadGenerationPage() {
           body="Finding the right buyers shouldn't be difficult. We research, verify, and connect you with decision-makers who genuinely match your ideal customer profile, helping your team build a stronger, more predictable sales pipeline."
           ctaLabel="Get Qualified Leads"
           image={{
+            src: "/hero-lead-generation.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: lead-gen graph — upload",

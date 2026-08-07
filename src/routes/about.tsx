@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 
-import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
 
 const TITLE = "About MOTSB2B | Your B2B Growth Partner in India";
@@ -15,10 +14,10 @@ const DESCRIPTION =
 const PATH = "/about";
 
 const STATS = [
-  "Clients Served",
-  "Meetings Booked",
-  "Industries Served",
-  "Pipeline Generated",
+  { label: "Clients Served", value: "20+" },
+  { label: "Meetings Booked", value: "500+" },
+  { label: "Industries Served", value: "9" },
+  { label: "Pipeline Generated", value: "Growing" },
 ];
 
 const ORGANIZATION_SCHEMA = {
@@ -46,7 +45,9 @@ export const Route = createFileRoute("/about")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -83,19 +84,25 @@ function AboutPage() {
           </Rise>
           <Rise className="w-full">
             <GlassCard hover={false} className="w-full p-8 md:p-10">
-              <Placeholder label="[REPLACE — company story]" className="min-h-40" />
+              <p className="text-[1.0625rem] leading-relaxed text-text-body">
+                MOTSB2B is the B2B growth division of MOTM Technologies, built to help Indian
+                manufacturers, engineering companies, and complex B2B businesses grow through
+                targeted lead generation and sales execution. We combine industrial and technical
+                understanding with a disciplined, accountable process — research, outreach,
+                qualification, and reporting operating as one connected system. Our goal is simple:
+                turn scattered sales activity into a predictable pipeline of qualified
+                opportunities.
+              </p>
             </GlassCard>
           </Rise>
         </Section>
 
         {/* 2 — STATS STRIP */}
         <Section innerClassName="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((label) => (
+          {STATS.map(({ label, value }) => (
             <Rise key={label}>
               <GlassCard className="flex h-full flex-col gap-3 p-7">
-                <span className="text-4xl font-semibold tracking-tight text-accent">
-                  [REPLACE]
-                </span>
+                <span className="text-4xl font-semibold tracking-tight text-accent">{value}</span>
                 <h3 className="text-[1.05rem]">{label}</h3>
               </GlassCard>
             </Rise>

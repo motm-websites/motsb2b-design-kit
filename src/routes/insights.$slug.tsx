@@ -28,7 +28,9 @@ export const Route = createFileRoute("/insights/$slug")({
         { property: "og:description", content: post.metaDescription },
         { property: "og:type", content: "article" },
         { property: "og:url", content: path },
+        { property: "og:image", content: "/insight-hero-123.png" },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: "/insight-hero-123.png" },
       ],
       links: [{ rel: "canonical", href: path }],
       scripts: [
@@ -76,7 +78,9 @@ function InsightPostPage() {
           </Rise>
           <Rise className="w-full">
             <ImageSlot
-              caption="IMG: post hero — upload"
+              caption="IMG: post hero"
+              src="/insight-hero-123.png"
+              eager
               alt={post.coverAlt}
               width={1280}
               height={720}

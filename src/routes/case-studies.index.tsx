@@ -27,10 +27,15 @@ const ITEM_LIST_SCHEMA = {
   "@type": "ItemList",
   name: "MOTSB2B Case Studies",
   url: PATH,
-  itemListElement: [],
+  itemListElement: CASE_STUDIES.map((cs, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: cs.title,
+    url: `/case-studies/${cs.slug}`,
+  })),
 };
 
-export const Route = createFileRoute("/case-studies")({
+export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -39,7 +44,9 @@ export const Route = createFileRoute("/case-studies")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -89,6 +96,7 @@ function CaseStudiesPage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {CASE_STUDIES.map((cs) => (
               <Rise key={cs.title}>
+                <a href={`/case-studies/${cs.slug}`} className="block h-full">
                 <GlassCard className="flex h-full flex-col gap-5 p-6">
                   <img
                     src={cs.image}
@@ -103,7 +111,11 @@ function CaseStudiesPage() {
                   </span>
                   <h3 className="text-[1.15rem]">{cs.title}</h3>
                   <p className="text-sm text-text-body">{cs.body}</p>
+                  <span className="mt-auto pt-2 text-sm font-medium text-accent">
+                    Read case study →
+                  </span>
                 </GlassCard>
+                </a>
               </Rise>
             ))}
           </div>

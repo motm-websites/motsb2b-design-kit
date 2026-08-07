@@ -1,22 +1,47 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Empty, clearly-labeled image slot. No image is rendered — the client
- * uploads their own asset later. `width`/`height` set the aspect ratio.
+ * Image container. When `src` is provided the real asset is rendered;
+ * otherwise a clearly-labeled empty slot is shown so the client can upload
+ * their own asset later. `width`/`height` set the aspect ratio.
  */
 export function ImageSlot({
   caption,
   alt,
   width,
   height,
+  src,
   className,
+  imgClassName,
+  eager = false,
 }: {
   caption: string;
   alt: string;
   width: number;
   height: number;
+  src?: string;
   className?: string;
+  imgClassName?: string;
+  eager?: boolean;
 }) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? "eager" : "lazy"}
+        style={{ aspectRatio: `${width} / ${height}` }}
+        className={cn(
+          "w-full rounded-[14px] object-cover",
+          className,
+          imgClassName,
+        )}
+      />
+    );
+  }
+
   return (
     <div
       role="img"

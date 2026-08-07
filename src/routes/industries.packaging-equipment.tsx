@@ -111,7 +111,9 @@ export const Route = createFileRoute("/industries/packaging-equipment")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -136,6 +138,8 @@ function PackagingEquipmentPage() {
           body="Packaging equipment manufacturers sell into diverse, demanding industries—FMCG, pharmaceuticals, food processing, and more—each with its own buyers and requirements. We help you reach these decision-makers, generate qualified leads, and build a predictable pipeline through targeted outreach and account-based strategies."
           ctaLabel="Get More Packaging Opportunities"
           image={{
+            src: "/hero-packaging.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: packaging equipment hero — upload",

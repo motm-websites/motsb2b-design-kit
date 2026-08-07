@@ -87,7 +87,9 @@ export const Route = createFileRoute("/industries/energy-renewables")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -112,6 +114,8 @@ function EnergyRenewablesPage() {
           body="The energy and renewables sector moves fast, but its buying cycles are complex—spanning developers, EPC contractors, utilities, and government-linked stakeholders. We help energy companies reach these decision-makers, build a qualified pipeline, and win projects through targeted lead generation, account-based marketing, and market intelligence."
           ctaLabel="Get More Energy Sector Opportunities"
           image={{
+            src: "/hero-energy-renewables.png",
+            eager: true,
             width: 1280,
             height: 960,
             caption: "IMG: energy renewables hero — upload",
