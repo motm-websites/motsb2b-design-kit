@@ -489,28 +489,21 @@ function Home() {
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading eyebrow="Voices" title="Client Reviews" />
           <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i} className="min-w-[85%] snap-start md:min-w-0">
+            {TESTIMONIALS.map((t) => (
+              <Rise key={t.quote} className="min-w-[85%] snap-start md:min-w-0">
                 <GlassCard className="flex h-full flex-col gap-5 p-7">
                   <Quote className="size-5 text-accent glow-accent" />
-                  <Placeholder
-                    className="items-start text-left"
-                    label={`Testimonial ${i} — quote text`}
-                  />
-                  <div className="mt-auto flex items-center gap-3 pt-2">
-                    <span className="flex size-10 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[0.6rem] text-text-muted">
-                      Logo
-                    </span>
-                    <div className="flex flex-col">
-                      <span className="text-sm font-medium text-text">[Name]</span>
-                      <span className="text-xs text-text-muted">[Company]</span>
-                    </div>
+                  <p className="text-[1.0625rem] text-text-body">&ldquo;{t.quote}&rdquo;</p>
+                  <div className="mt-auto flex flex-col pt-2">
+                    <span className="text-sm font-medium text-text">{t.role}</span>
+                    <span className="text-xs text-text-muted">{t.sector}</span>
                   </div>
                 </GlassCard>
               </Rise>
             ))}
           </div>
         </Section>
+
 
         {/* 10 — FAQs */}
         <Section innerClassName="flex flex-col gap-12">
