@@ -37,3 +37,17 @@ export function IndustryFaqs(props: React.ComponentProps<typeof ServiceFaqs>) {
 export function IndustryFinalCta(props: React.ComponentProps<typeof ServiceFinalCta>) {
   return <ServiceFinalCta {...props} />;
 }
+
+/** Narrative / callout block: heading plus a single body paragraph on glass. */
+export function IndustryNarrative({ title, body }: { title: string; body: string }) {
+  return (
+    <Section>
+      <Rise>
+        <GlassCard hover={false} className="flex flex-col gap-5 p-10 md:p-14">
+          <h2 className="max-w-3xl text-balance">{title}</h2>
+          <p className="max-w-3xl text-[1.0625rem] text-text-body">{body}</p>
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
