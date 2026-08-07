@@ -207,7 +207,7 @@ function Home() {
               </Pill>
             </Rise>
             <Rise>
-              <h1 className="max-w-2xl text-balance">
+              <h1 className="max-w-2xl text-balance text-[clamp(2.25rem,3.6vw,3.5rem)]">
                 Build a Predictable Sales Pipeline with Targeted B2B Lead Generation and Sales
                 Execution Across India
               </h1>
