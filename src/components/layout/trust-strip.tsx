@@ -32,7 +32,7 @@ export function TrustStrip() {
               {["Manufacturing", "Energy", "Electronics", "SaaS"].map((i) => (
                 <span
                   key={i}
-                  className="rounded-full border border-[var(--border-soft)] bg-white/[0.045] px-3 py-1.5 text-xs text-text-body"
+                  className="rounded-full border border-[var(--border-soft)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-text-body"
                 >
                   {i}
                 </span>

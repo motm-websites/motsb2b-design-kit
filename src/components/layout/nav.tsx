@@ -43,21 +43,21 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-on-light)] bg-[var(--bg-light)]">
       <nav
         className={cn(
-          "mx-auto flex w-full max-w-[1200px] items-center justify-between rounded-full border border-[var(--border-soft)] px-4 transition-all duration-300 md:px-6",
-          scrolled
-            ? "bg-[var(--glass-fill-2)] py-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_10px_36px_-10px_rgba(0,0,0,0.75)]"
-            : "bg-[var(--glass-fill)] py-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]",
+          "mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 transition-all duration-200 md:px-8",
+          scrolled ? "py-3" : "py-4",
         )}
-        style={{ backdropFilter: `blur(${scrolled ? 24 : 18}px) saturate(140%)` }}
         aria-label="Primary"
       >
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="size-2.5 rounded-full bg-accent glow-accent" />
-          <span className="text-[0.95rem] font-semibold tracking-[-0.02em] text-text">MOTSB2B</span>
+          <span className="size-2.5 rounded-full bg-accent" />
+          <span className="text-[1rem] font-bold tracking-[-0.03em] text-[var(--text-dark)]">
+            MOTSB2B
+          </span>
         </Link>
+
 
         <div
           className="hidden items-center gap-0.5 lg:flex"
@@ -70,7 +70,7 @@ export function Nav() {
                   type="button"
                   aria-expanded={open === l.label}
                   onClick={() => setOpen(open === l.label ? null : l.label)}
-                  className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                  className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
                 >
                   {l.label}
                   <ChevronDown
@@ -82,15 +82,13 @@ export function Nav() {
                 </button>
                 {open === l.label ? (
                   <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3">
-                    <div
-                      className="glass-card animate-fade-in border-[var(--border-strong)] bg-[color-mix(in_oklab,var(--bg)_92%,transparent)] p-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_18px_48px_-12px_rgba(0,0,0,0.85)]"
-                      style={{ backdropFilter: "blur(32px) saturate(160%)" }}
-                    >
+                    <div className="animate-fade-in rounded-[16px] border border-[var(--border-on-light)] bg-[var(--bg-light)] p-2 shadow-[0_18px_48px_-18px_rgba(0,0,0,0.25)]">
+
                       {l.children.map((c) => (
                         <a
                           key={c.label}
                           href={c.href}
-                          className="block rounded-[10px] px-3 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                          className="block rounded-[10px] px-3 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
                         >
                           {c.label}
                         </a>
@@ -103,7 +101,7 @@ export function Nav() {
               <Link
                 key={l.label}
                 to="/"
-                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
               >
                 {l.label}
               </Link>
@@ -111,7 +109,7 @@ export function Nav() {
               <a
                 key={l.label}
                 href={l.href}
-                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
               >
                 {l.label}
               </a>
@@ -127,7 +125,7 @@ export function Nav() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-full p-2 text-text-body transition-colors hover:bg-white/5 hover:text-text lg:hidden"
+            className="rounded-full p-2 text-text-body transition-colors hover:bg-[var(--hover-tint)] hover:text-text lg:hidden"
           >
             {mobileOpen ? <Menu className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -151,7 +149,7 @@ export function Nav() {
               <div key={l.label}>
                 <a
                   href={l.href}
-                  className="block rounded-[10px] px-3 py-2 text-sm text-text-body hover:bg-white/5 hover:text-text"
+                  className="block rounded-[10px] px-3 py-2 text-sm text-text-body hover:bg-[var(--hover-tint)] hover:text-text"
                 >
                   {l.label}
                 </a>

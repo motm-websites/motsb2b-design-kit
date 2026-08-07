@@ -14,7 +14,7 @@ export function Placeholder({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--border-strong)] bg-white/[0.02] p-6 text-center",
+        "flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] p-6 text-center",
         className,
       )}
     >

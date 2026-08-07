@@ -35,7 +35,7 @@ export function ProcessStrip({
         {PROCESS.map(({ label, Icon }, i) => (
           <Rise key={label} className="flex shrink-0 items-center gap-2 md:min-w-0 md:flex-1 md:shrink">
             <GlassCard className="flex min-w-[9.5rem] flex-1 flex-col items-center gap-3 px-4 py-6 text-center md:min-w-0">
-              <span className="inline-flex size-10 items-center justify-center rounded-full bg-white/5">
+              <span className="inline-flex size-10 items-center justify-center rounded-full bg-[var(--hover-tint)]">
                 <Icon className="size-4 text-accent glow-accent" />
               </span>
               <span className="text-sm font-semibold tracking-[-0.01em] text-text">
