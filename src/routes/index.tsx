@@ -436,21 +436,24 @@ function Home() {
             sub="Selected engagements and the pipeline they produced."
           />
           <div className="grid gap-5 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i}>
+            {CASE_STUDIES.map((cs) => (
+              <Rise key={cs.title}>
                 <a href="/case-studies" className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/10] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
-                      [REPLACE — thumbnail]
-                    </div>
-                    <span className="text-3xl font-semibold tracking-[-0.02em] text-text">
-                      [Metric]
-                    </span>
-                    <Placeholder
-                      className="items-start text-left"
-                      label={`Case study ${i} — title and outcome`}
+                    <img
+                      src={cs.image}
+                      loading="lazy"
+                      width={800}
+                      height={500}
+                      alt={cs.alt}
+                      className="aspect-[16/10] w-full rounded-[14px] object-cover"
                     />
-                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm text-accent">
+                    <span className="text-3xl font-semibold tracking-[-0.02em] text-text">
+                      {cs.metric}
+                    </span>
+                    <h3 className="text-[1.15rem]">{cs.title}</h3>
+                    <p className="text-sm text-text-body">{cs.body}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-accent">
                       View case studies <ArrowRight className="size-3.5" />
                     </span>
                   </GlassCard>
@@ -459,6 +462,7 @@ function Home() {
             ))}
           </div>
         </Section>
+
 
         {/* 8 — LATEST INSIGHTS */}
         <Section innerClassName="flex flex-col gap-12">
