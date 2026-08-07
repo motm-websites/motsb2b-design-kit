@@ -18,6 +18,7 @@ import { Route as ModelComparisonRouteImport } from './routes/model-comparison'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
 import { Route as IndustriesElectronicsElectricalsRouteImport } from './routes/industries.electronics-electricals'
@@ -82,6 +83,11 @@ const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CaseStudiesRoute,
 } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
   id: '/industries/',
@@ -198,12 +204,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
+  '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -228,12 +235,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
+  '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -259,12 +267,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
-  '/case-studies': typeof CaseStudiesRoute
+  '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
   '/model-comparison': typeof ModelComparisonRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -297,6 +306,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -357,6 +368,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/case-studies/$slug'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -382,7 +394,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
-  CaseStudiesRoute: typeof CaseStudiesRoute
+  CaseStudiesRoute: typeof CaseStudiesRouteWithChildren
   ContactRoute: typeof ContactRoute
   ModelComparisonRoute: typeof ModelComparisonRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -473,6 +485,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/$slug': {
+      id: '/case-studies/$slug'
+      path: '/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof CaseStudiesSlugRouteImport
+      parentRoute: typeof CaseStudiesRoute
     }
     '/industries/': {
       id: '/industries/'
@@ -610,11 +629,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface CaseStudiesRouteChildren {
+  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
+}
+
+const CaseStudiesRouteChildren: CaseStudiesRouteChildren = {
+  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
+}
+
+const CaseStudiesRouteWithChildren = CaseStudiesRoute._addFileChildren(
+  CaseStudiesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
-  CaseStudiesRoute: CaseStudiesRoute,
+  CaseStudiesRoute: CaseStudiesRouteWithChildren,
   ContactRoute: ContactRoute,
   ModelComparisonRoute: ModelComparisonRoute,
   PrivacyRoute: PrivacyRoute,

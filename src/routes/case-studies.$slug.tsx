@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CASE_STUDIES } from "@/content/proof";
+import type { CaseStudySection } from "@/content/proof";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
@@ -93,7 +94,7 @@ function CaseStudyDetail() {
         <Section innerClassName="flex flex-col gap-6">
           <Rise>
             <GlassCard hover={false} className="flex flex-col gap-8 p-8 md:p-12">
-              {study.sections.map((s) => (
+              {study.sections.map((s: CaseStudySection) => (
                 <div key={s.heading} className="flex flex-col gap-3">
                   <h2 className="text-[1.35rem] md:text-[1.6rem]">{s.heading}</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-text-body">{s.body}</p>
