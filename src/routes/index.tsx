@@ -413,20 +413,21 @@ function Home() {
           <SectionHeading eyebrow="The difference" title="Why MOTSB2B" />
           <Rise>
             <GlassCard className="grid gap-6 p-8 md:grid-cols-2" hover={false}>
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex gap-4">
+              {WHY_POINTS.map(({ Icon, title, body }) => (
+                <div key={title} className="flex gap-4">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
-                    <span className="size-2 rounded-full bg-accent glow-accent" />
+                    <Icon className="size-4 text-accent glow-accent" />
                   </span>
-                  <Placeholder
-                    className="w-full items-start text-left"
-                    label={`Why MOTSB2B point ${i} — icon + short point from current landing page`}
-                  />
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-[1.0625rem]">{title}</h3>
+                    <p className="text-sm text-text-body">{body}</p>
+                  </div>
                 </div>
               ))}
             </GlassCard>
           </Rise>
         </Section>
+
 
         {/* 7 — CASE STUDIES */}
         <Section innerClassName="flex flex-col gap-12">
