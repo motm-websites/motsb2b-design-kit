@@ -25,7 +25,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
-import { Placeholder } from "@/components/ui/placeholder";
+import { TrustStrip } from "@/components/layout/trust-strip";
+import { INSIGHT_POSTS } from "@/content/insights";
 import {
   Accordion,
   AccordionContent,
