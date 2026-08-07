@@ -76,7 +76,9 @@ function InsightPostPage() {
           </Rise>
           <Rise className="w-full">
             <ImageSlot
-              caption="IMG: post hero — upload"
+              caption="IMG: post hero"
+              src="/insight-hero-123.png"
+              eager
               alt={post.coverAlt}
               width={1280}
               height={720}

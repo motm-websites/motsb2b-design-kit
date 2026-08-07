@@ -5,7 +5,6 @@ import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
-import { ImageSlot } from "@/components/ui/image-slot";
 import { ServiceFinalCta } from "@/components/service/sections";
 
 const TITLE = "B2B Lead Generation by Industry in India | MOTSB2B";
@@ -114,12 +113,14 @@ function IndustriesHubPage() {
               <Rise key={item.name}>
                 <a href={item.href} className="block h-full">
                   <GlassCard className="flex h-full items-center gap-4 p-5">
-                    <ImageSlot
+                    <img
+                      src={item.icon}
                       width={64}
                       height={64}
-                      caption="ICON"
-                      alt={`Representing the ${item.name} sector — ${item.name} — MOTSB2B`}
-                      className="size-16 shrink-0 gap-0 p-2 text-[0.55rem]"
+                      loading="lazy"
+                      alt=""
+                      aria-hidden
+                      className="size-16 shrink-0 rounded-[12px] object-contain"
                     />
                     <span className="text-sm font-medium text-text">{item.name}</span>
                   </GlassCard>

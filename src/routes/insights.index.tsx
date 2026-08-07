@@ -85,7 +85,11 @@ function InsightsPage() {
           </Rise>
           <Rise className="w-full">
             <GlassCard hover={false} className="w-full p-8 md:p-10">
-              <Placeholder label="[REPLACE — intro]" className="min-h-28" />
+              <p className="text-[1.0625rem] leading-relaxed text-text-body">
+                Practical strategies, frameworks, and lessons on B2B lead generation, sales
+                pipelines, and account-based growth — written for Indian manufacturers, engineers,
+                and B2B teams.
+              </p>
             </GlassCard>
           </Rise>
         </Section>
@@ -97,7 +101,8 @@ function InsightsPage() {
               <Rise key={post.slug}>
                 <GlassCard className="flex h-full flex-col gap-5 p-6">
                   <ImageSlot
-                    caption="IMG: post cover — upload"
+                    caption="IMG: post cover"
+                    src={post.thumb}
                     alt={post.coverAlt}
                     width={800}
                     height={500}
