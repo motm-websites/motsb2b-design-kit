@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CASE_STUDIES, TESTIMONIALS } from "@/content/proof";
 import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -178,29 +179,28 @@ export function ServiceFinalCta({
 
 /* ------------------------------------------------ CASE STUDIES / QUOTES */
 
-export function ServiceCaseStudies({
-  title,
-  imageAlt = "Reviewing campaign results with a client team — Lead Generation — MOTSB2B",
-}: {
-  title: string;
-  imageAlt?: string;
-}) {
+export function ServiceCaseStudies({ title }: { title: string; imageAlt?: string }) {
   return (
     <Section innerClassName="flex flex-col gap-12">
       <SectionHeading title={title} />
       <div className="grid gap-5 md:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <Rise key={i}>
+        {CASE_STUDIES.map((cs) => (
+          <Rise key={cs.title}>
             <a href="/case-studies" className="block h-full">
               <GlassCard className="flex h-full flex-col gap-4 p-5">
-                <ImageSlot
+                <img
+                  src={cs.image}
+                  loading="lazy"
                   width={800}
-                  height={600}
-                  caption="IMG: case study — upload"
-                  alt={imageAlt}
+                  height={500}
+                  alt={cs.alt}
+                  className="aspect-[16/10] w-full rounded-[14px] object-cover"
                 />
-
-                <Placeholder label={`[REPLACE — case study ${i}: title, outcome, no fabricated metrics]`} />
+                <span className="text-2xl font-semibold tracking-[-0.02em] text-text">
+                  {cs.metric}
+                </span>
+                <h3 className="text-[1.05rem]">{cs.title}</h3>
+                <p className="text-sm text-text-body">{cs.body}</p>
               </GlassCard>
             </a>
           </Rise>
@@ -215,13 +215,17 @@ export function ServiceTestimonials({ title }: { title: string }) {
     <Section innerClassName="flex flex-col gap-12">
       <SectionHeading title={title} />
       <div className="grid gap-5 md:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <Rise key={i}>
+        {TESTIMONIALS.map((t) => (
+          <Rise key={t.quote}>
             <GlassCard className="flex h-full flex-col gap-4 p-7">
               <span className="text-3xl leading-none text-accent" aria-hidden>
                 &ldquo;
               </span>
-              <Placeholder label={`[REPLACE — client testimonial ${i}: quote, name, company]`} />
+              <p className="text-[1.0625rem] text-text-body">&ldquo;{t.quote}&rdquo;</p>
+              <div className="mt-auto flex flex-col pt-2">
+                <span className="text-sm font-medium text-text">{t.role}</span>
+                <span className="text-xs text-text-muted">{t.sector}</span>
+              </div>
             </GlassCard>
           </Rise>
         ))}
