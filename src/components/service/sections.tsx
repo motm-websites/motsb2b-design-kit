@@ -6,6 +6,12 @@ import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Placeholder } from "@/components/ui/placeholder";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------- HERO -- */
