@@ -271,9 +271,11 @@ function Home() {
             </Rise>
             <Rise>
               <h1 className="max-w-2xl text-balance text-[clamp(2.25rem,3.6vw,3.5rem)]">
-                Build a Predictable Sales Pipeline with Targeted B2B Lead Generation and Sales
+                Build a Predictable Sales Pipeline with{" "}
+                <span className="text-accent">Targeted B2B Lead Generation</span> and Sales
                 Execution Across India
               </h1>
+
             </Rise>
             <Rise>
               <Button variant="primary" size="pillLg" asChild>
