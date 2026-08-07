@@ -87,7 +87,9 @@ export const Route = createFileRoute("/industries/energy-renewables")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
+      { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
