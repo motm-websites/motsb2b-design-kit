@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Placeholder } from "@/components/ui/placeholder";
 import {
   Select,
   SelectContent,
@@ -147,7 +146,6 @@ function ContactPage() {
                   </div>
                 </div>
 
-                <Placeholder label="[REPLACE — connect form backend]" />
 
                 <Button variant="primary" size="pill" type="submit" className="self-start">
                   Book a Growth Consultation
