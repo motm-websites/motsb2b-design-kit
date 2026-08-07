@@ -464,26 +464,29 @@ function Home() {
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading eyebrow="Reading" title="Latest Insights" />
           <div className="grid gap-5 md:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Rise key={i}>
-                <a href="/insights" className="block h-full">
+            {INSIGHT_POSTS.slice(0, 3).map((post, i) => (
+              <Rise key={post.slug}>
+                <a href={`/insights/${post.slug}`} className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/9] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
-                      [REPLACE — post thumbnail]
-                    </div>
-                    <span className="text-xs uppercase tracking-[0.14em] text-text-muted">
-                      [Date]
-                    </span>
-                    <Placeholder
-                      className="items-start text-left"
-                      label={`Insight ${i} — post title`}
+                    <img
+                      src={`/insight-thumb-${i + 1}.png`}
+                      loading="lazy"
+                      width={800}
+                      height={450}
+                      alt={post.coverAlt}
+                      className="aspect-[16/9] w-full rounded-[14px] object-cover"
                     />
+                    <span className="text-xs uppercase tracking-[0.14em] text-text-muted">
+                      {post.date}
+                    </span>
+                    <h3 className="text-[1.15rem]">{post.title}</h3>
                   </GlassCard>
                 </a>
               </Rise>
             ))}
           </div>
         </Section>
+
 
         {/* 9 — CLIENT REVIEWS */}
         <Section innerClassName="flex flex-col gap-12">
