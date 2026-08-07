@@ -178,7 +178,13 @@ export function ServiceFinalCta({
 
 /* ------------------------------------------------ CASE STUDIES / QUOTES */
 
-export function ServiceCaseStudies({ title }: { title: string }) {
+export function ServiceCaseStudies({
+  title,
+  imageAlt = "Reviewing campaign results with a client team — Lead Generation — MOTSB2B",
+}: {
+  title: string;
+  imageAlt?: string;
+}) {
   return (
     <Section innerClassName="flex flex-col gap-12">
       <SectionHeading title={title} />
@@ -191,8 +197,9 @@ export function ServiceCaseStudies({ title }: { title: string }) {
                   width={800}
                   height={600}
                   caption="IMG: case study — upload"
-                  alt="Reviewing campaign results with a client team — Lead Generation — MOTSB2B"
+                  alt={imageAlt}
                 />
+
                 <Placeholder label={`[REPLACE — case study ${i}: title, outcome, no fabricated metrics]`} />
               </GlassCard>
             </a>
