@@ -5,7 +5,7 @@ import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
-import { ImageSlot } from "@/components/ui/image-slot";
+
 import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
 
