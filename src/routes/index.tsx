@@ -129,24 +129,48 @@ const INDUSTRIES = [
   {
     label: "Manufacturing and Industrial Machinery",
     href: "/industries/manufacturing-industrial-machinery",
-    Icon: Factory,
+    icon: "/industry-icon-manufacturing.png",
   },
   {
     label: "Precision Manufacturing and Engineering",
     href: "/industries/precision-manufacturing-engineering",
-    Icon: Settings2,
+    icon: "/industry-icon-precision-engineering.png",
   },
-  { label: "Pumps, Valves and Compressors", href: "/industries/pumps-valves-compressors", Icon: Gauge },
-  { label: "Energy and Renewables", href: "/industries/energy-renewables", Icon: Fuel },
-  { label: "Electronics and Electricals", href: "/industries/electronics-electricals", Icon: Cpu },
+  {
+    label: "Pumps, Valves and Compressors",
+    href: "/industries/pumps-valves-compressors",
+    icon: "/industry-icon-pumps-valves.png",
+  },
+  {
+    label: "Energy and Renewables",
+    href: "/industries/energy-renewables",
+    icon: "/industry-icon-energy-renewables.png",
+  },
+  {
+    label: "Electronics and Electricals",
+    href: "/industries/electronics-electricals",
+    icon: "/industry-icon-electronics.png",
+  },
   {
     label: "Industrial and Professional Services",
     href: "/industries/industrial-professional-services",
-    Icon: Wrench,
+    icon: "/industry-icon-professional-services.png",
   },
-  { label: "B2B Technology and SaaS", href: "/industries/b2b-technology-saas", Icon: Globe },
-  { label: "Packaging Equipment", href: "/industries/packaging-equipment", Icon: Package },
-  { label: "Engineering Products", href: "/industries/engineering-products", Icon: ListChecks },
+  {
+    label: "B2B Technology and SaaS",
+    href: "/industries/b2b-technology-saas",
+    icon: "/industry-icon-technology-saas.png",
+  },
+  {
+    label: "Packaging Equipment",
+    href: "/industries/packaging-equipment",
+    icon: "/industry-icon-packaging.png",
+  },
+  {
+    label: "Engineering Products",
+    href: "/industries/engineering-products",
+    icon: "/industry-icon-engineering-products.png",
+  },
 ];
 
 const ORGANIZATION_SCHEMA = {
@@ -314,13 +338,19 @@ function Home() {
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading eyebrow="Where we operate" title="Industries We Serve" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES.map(({ label, href, Icon }) => (
+            {INDUSTRIES.map(({ label, href, icon }) => (
               <Rise key={label}>
                 <a href={href} className="block h-full">
                   <GlassCard className="flex h-full items-center gap-4 p-5">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
-                      <Icon className="size-4 text-accent glow-accent" />
-                    </span>
+                    <img
+                      src={icon}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      alt=""
+                      aria-hidden
+                      className="size-16 shrink-0 rounded-[12px] object-contain"
+                    />
                     <span className="text-sm font-medium text-text">{label}</span>
                   </GlassCard>
                 </a>
@@ -360,7 +390,7 @@ function Home() {
           <div className="grid gap-5 md:grid-cols-3">
             {CASE_STUDIES.map((cs) => (
               <Rise key={cs.title}>
-                <a href="/case-studies" className="block h-full">
+                <a href={`/case-studies/${cs.slug}`} className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
                     <img
                       src={cs.image}
@@ -376,7 +406,7 @@ function Home() {
                     <h3 className="text-[1.15rem]">{cs.title}</h3>
                     <p className="text-sm text-text-body">{cs.body}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-accent">
-                      View case studies <ArrowRight className="size-3.5" />
+                      Read case study <ArrowRight className="size-3.5" />
                     </span>
                   </GlassCard>
                 </a>
