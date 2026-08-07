@@ -348,18 +348,23 @@ function Home() {
           </div>
         </section>
 
-        {/* 2 — existing landing content slot */}
-        <Section>
+        {/* 2 — WHY IT MATTERS */}
+        <Section innerClassName="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Why it matters"
+            title="Most B2B Companies Don't Lack Effort — They Lack a System"
+          />
           <Rise>
-            <GlassCard className="p-10" hover={false}>
-              <h2 className="text-[1.75rem]">Section 2 — existing landing content</h2>
-              <Placeholder
-                className="mt-6"
-                label="Existing Section 2 landing content — paste here"
-              />
-            </GlassCard>
+            <p className="max-w-3xl text-[1.0625rem] text-text-body">
+              Sales teams stay busy, but pipeline stays unpredictable. Leads arrive in bursts,
+              follow-ups slip, and good opportunities go cold in long buying cycles. MOTSB2B
+              replaces scattered activity with one accountable execution system — from choosing the
+              right accounts to booking qualified meetings — so growth becomes repeatable instead of
+              accidental.
+            </p>
           </Rise>
         </Section>
+
 
         {/* 3 — SERVICES */}
         <Section innerClassName="flex flex-col gap-12">
