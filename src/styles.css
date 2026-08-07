@@ -5,40 +5,58 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * MOTSB2B design constitution.
- * Reskin the whole site by changing --accent (+ its tints) only.
+ * MOTSB2B design constitution — bold, flat, editorial.
+ * Light/dark alternating full-bleed sections, solid orange accent, no glass.
  */
 
 :root {
-  --radius: 20px;
+  --radius: 16px;
   --radius-pill: 999px;
 
-  --bg: #0a0908;
-  --surface-1: #14110e;
-  --surface-2: #1b1712;
+  --bg-light: #ffffff;
+  --bg-light-2: #fafaf8;
+  --bg-dark: #0e0e0e;
 
-  --glass-fill: rgba(255, 255, 255, 0.045);
-  --glass-fill-2: rgba(255, 255, 255, 0.07);
-  --border-soft: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --surface-card: #ffffff;
+  --surface-card-dark: #161616;
 
-  --text: #f7f5f2;
-  --text-body: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.45);
+  --border-on-light: rgba(0, 0, 0, 0.08);
+  --border-on-dark: rgba(255, 255, 255, 0.08);
 
-  --accent: #ff9f5a;
-  --accent-strong: #f5843e;
-  --accent-hi: #ffb878;
-  --accent-glow: rgba(255, 159, 90, 0.42);
-  --accent-2: #f2c879;
-  --btn-text: #1a1206;
+  --text-dark: #0e0e0e;
+  --text-body-dark: #444444;
+  --text-light: #ffffff;
+  --text-body-light: rgba(255, 255, 255, 0.72);
+
+  --accent: #f26a1b;
+  --accent-hover: #d95a12;
+  --accent-strong: var(--accent-hover);
+  --accent-hi: var(--accent);
+  --accent-2: var(--accent);
+  --accent-glow: rgba(242, 106, 27, 0.28);
+  --btn-text: #ffffff;
+
+  /* Scheme-dependent tokens (flipped on dark sections) */
+  --bg: var(--bg-light);
+  --surface-1: var(--surface-card);
+  --surface-2: var(--bg-light-2);
+  --card-bg: var(--surface-card);
+  --text: var(--text-dark);
+  --text-body: var(--text-body-dark);
+  --text-muted: rgba(0, 0, 0, 0.5);
+  --border-soft: var(--border-on-light);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.18);
+  --card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 38px -18px rgba(0, 0, 0, 0.22);
+  --hover-tint: rgba(0, 0, 0, 0.04);
+  --grid-line: rgba(0, 0, 0, 0.04);
 
   /* shadcn semantic mapping */
   --background: var(--bg);
   --foreground: var(--text);
-  --card: var(--surface-1);
+  --card: var(--card-bg);
   --card-foreground: var(--text);
-  --popover: var(--surface-2);
+  --popover: var(--card-bg);
   --popover-foreground: var(--text);
   --primary: var(--accent);
   --primary-foreground: var(--btn-text);
@@ -48,7 +66,7 @@
   --muted-foreground: var(--text-muted);
   --accent-color: var(--accent);
   --accent-foreground: var(--btn-text);
-  --destructive: oklch(0.62 0.21 25);
+  --destructive: oklch(0.58 0.21 25);
   --destructive-foreground: #fff;
   --border: var(--border-soft);
   --input: var(--border-strong);
@@ -63,16 +81,49 @@
   --sidebar-ring: var(--accent);
 }
 
+/* Dark scheme scope — flips every token for descendants */
+.scheme-dark {
+  --bg: var(--bg-dark);
+  --surface-1: var(--surface-card-dark);
+  --surface-2: #1c1c1c;
+  --card-bg: var(--surface-card-dark);
+  --text: var(--text-light);
+  --text-body: var(--text-body-light);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --border-soft: var(--border-on-dark);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --card-shadow: none;
+  --card-shadow-hover: 0 18px 38px -20px rgba(0, 0, 0, 0.8);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--card-bg);
+  --card-foreground: var(--text);
+  --popover: var(--card-bg);
+  --popover-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-soft);
+  --input: var(--border-strong);
+
+  color: var(--text-body);
+  background-color: var(--bg);
+}
+
 .dark {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-2xl: 34px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
 
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -129,11 +180,11 @@
   }
 
   body {
-    background-color: var(--bg);
+    background-color: var(--bg-light);
     color: var(--text-body);
     font-family: var(--font-sans);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     font-size: 1rem;
   }
 
@@ -142,64 +193,115 @@
   h3,
   h4 {
     color: var(--text);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
   }
 
   h1 {
-    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    font-size: clamp(2.75rem, 6.2vw, 4.75rem);
   }
   h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.12;
+    font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
   }
   h3 {
     font-size: 1.5rem;
-    line-height: 1.25;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: var(--accent-glow);
-    color: var(--text);
+    background: var(--accent);
+    color: #fff;
   }
 }
 
-/* ---------- Signature effects ---------- */
+/* ---------- Editorial section rhythm ---------- */
+
+main > section {
+  position: relative;
+  background-color: var(--bg);
+}
+
+/* white → off-white → dark → white */
+main > section:nth-of-type(4n + 2) {
+  --bg: var(--bg-light-2);
+}
+
+main > section:nth-of-type(4n + 3) {
+  --bg: var(--bg-dark);
+  --surface-1: var(--surface-card-dark);
+  --surface-2: #1c1c1c;
+  --card-bg: var(--surface-card-dark);
+  --text: var(--text-light);
+  --text-body: var(--text-body-light);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --border-soft: var(--border-on-dark);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --card-shadow: none;
+  --card-shadow-hover: 0 18px 38px -20px rgba(0, 0, 0, 0.8);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--card-bg);
+  --card-foreground: var(--text);
+  --popover: var(--card-bg);
+  --popover-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-soft);
+  --input: var(--border-strong);
+  color: var(--text-body);
+}
+
+/* Subtle thin-line grid on hero + first feature band */
+main > section:nth-of-type(1)::before,
+main > section:nth-of-type(2)::before,
+main > section:nth-of-type(4n + 3)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 85%);
+}
+
+main > section > * {
+  position: relative;
+}
+
+/* ---------- Surfaces ---------- */
 
 @utility glass-card {
   position: relative;
-  background: var(--glass-fill);
-  backdrop-filter: blur(20px) saturate(140%);
+  background: var(--card-bg);
   border: 1px solid var(--border-soft);
-  border-radius: 20px;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 8px 32px -8px rgba(0, 0, 0, 0.6);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
   transition:
-    border-color 300ms ease,
-    transform 300ms ease,
-    box-shadow 300ms ease,
-    background 300ms ease;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 45%);
-    pointer-events: none;
-  }
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
 }
 
 @utility glass-hover {
   &:hover {
     border-color: var(--border-strong);
     transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-      0 18px 48px -12px rgba(0, 0, 0, 0.72);
+    box-shadow: var(--card-shadow-hover);
   }
+}
+
+@utility card-accent {
+  border-color: var(--accent);
 }
 
 @utility btn-base {
@@ -208,22 +310,20 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  overflow: hidden;
   white-space: nowrap;
   border-radius: 999px;
-  padding: 0.85rem 1.6rem;
+  padding: 0.9rem 1.7rem;
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
   line-height: 1;
   cursor: pointer;
   transition:
-    filter 250ms ease,
-    box-shadow 250ms ease,
-    border-color 250ms ease,
-    transform 250ms ease,
-    color 250ms ease,
-    background 250ms ease;
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 
   &:focus-visible {
     outline: 2px solid var(--accent);
@@ -237,43 +337,12 @@
 }
 
 @utility btn-primary {
-  background: linear-gradient(
-    180deg,
-    var(--accent-hi) 0%,
-    var(--accent) 55%,
-    var(--accent-strong) 100%
-  );
-  color: var(--btn-text);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 8px 24px -6px var(--accent-glow);
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -60%;
-    width: 45%;
-    transform: skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease;
-  }
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 24px -14px var(--accent-glow);
 
   &:hover {
-    filter: brightness(1.06);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-      0 14px 38px -8px var(--accent-glow);
-  }
-
-  &:hover::after {
-    opacity: 1;
-    animation: sheen-sweep 700ms ease forwards;
+    background: var(--accent-hover);
   }
 
   &:active {
@@ -282,18 +351,22 @@
 }
 
 @utility btn-glass {
-  background: var(--glass-fill);
-  backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 1px solid var(--border-strong);
   color: var(--text);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 8px 32px -8px rgba(0, 0, 0, 0.6);
 
   &:hover {
-    border-color: var(--border-strong);
-    background: var(--glass-fill-2);
-    transform: translateY(-1px);
+    background: var(--hover-tint);
+  }
+}
+
+@utility btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+
+  &:hover {
+    background: var(--hover-tint);
   }
 }
 
@@ -303,56 +376,20 @@
 
   &:hover {
     color: var(--text);
-    background: var(--glass-fill);
+    background: var(--hover-tint);
   }
 }
 
 @utility glow-accent {
-  filter: drop-shadow(0 0 18px var(--accent-glow));
+  filter: none;
 }
 
 @utility mesh-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      52rem 40rem at 8% -6%,
-      color-mix(in oklab, var(--accent) 20%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      46rem 36rem at 100% 108%,
-      color-mix(in oklab, var(--accent-2) 16%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      38rem 30rem at 62% 34%,
-      color-mix(in oklab, var(--accent-strong) 10%, transparent),
-      transparent 72%
-    ),
-    var(--bg);
-  filter: blur(40px);
+  display: none;
 }
 
 @utility noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
-}
-
-@keyframes sheen-sweep {
-  from {
-    left: -60%;
-  }
-  to {
-    left: 120%;
-  }
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
