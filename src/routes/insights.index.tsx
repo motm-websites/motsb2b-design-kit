@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
@@ -8,6 +8,7 @@ import { Pill } from "@/components/ui/pill";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
+import { INSIGHT_POSTS } from "@/content/insights";
 
 const TITLE = "B2B Growth Insights | Lead Generation Blog — MOTSB2B";
 const DESCRIPTION =
@@ -28,7 +29,15 @@ const BLOG_SCHEMA = {
   name: "B2B Growth Insights",
   description: DESCRIPTION,
   url: PATH,
-  blogPost: [],
+  blogPost: INSIGHT_POSTS.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.excerpt,
+    datePublished: p.dateISO,
+    url: `/insights/${p.slug}`,
+    author: { "@type": "Organization", name: "MOTSB2B" },
+    publisher: { "@type": "Organization", name: "MOTSB2B" },
+  })),
 };
 
 export const Route = createFileRoute("/insights/")({
@@ -84,24 +93,31 @@ function InsightsPage() {
         <Section innerClassName="flex flex-col gap-12">
           <SectionHeading title="Latest Posts" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Rise key={i}>
+            {INSIGHT_POSTS.map((post) => (
+              <Rise key={post.slug}>
                 <GlassCard className="flex h-full flex-col gap-5 p-6">
                   <ImageSlot
                     caption="IMG: post cover — upload"
-                    alt="Reading a B2B growth article — Insights — MOTSB2B"
+                    alt={post.coverAlt}
                     width={800}
                     height={500}
                   />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: title]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: date]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: excerpt]`} />
-                  <Placeholder label={`[REPLACE — post ${i + 1}: link]`} />
+                  <h3 className="text-[1.1rem]">{post.title}</h3>
+                  <p className="text-sm text-text-muted">{post.date}</p>
+                  <p className="text-sm text-text-body">{post.excerpt}</p>
+                  <Link
+                    to="/insights/$slug"
+                    params={{ slug: post.slug }}
+                    className="mt-auto text-sm font-medium text-accent"
+                  >
+                    Read more →
+                  </Link>
                 </GlassCard>
               </Rise>
             ))}
           </div>
         </Section>
+
 
         <ServiceFinalCta heading="Build Your B2B Pipeline" ctaLabel="Get a B2B Pipeline" />
       </main>
