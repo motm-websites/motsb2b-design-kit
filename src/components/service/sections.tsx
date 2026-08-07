@@ -369,9 +369,6 @@ export function ServiceComparisonTable({
                   ))}
             </tbody>
           </table>
-
-            </tbody>
-          </table>
         </GlassCard>
       </Rise>
     </Section>
