@@ -5,7 +5,7 @@ import { Section, Rise } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
-import { ImageSlot } from "@/components/ui/image-slot";
+
 import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
 
@@ -102,25 +102,8 @@ function AboutPage() {
           ))}
         </Section>
 
-        {/* 3 — OUR TEAM */}
-        <Section id="team" innerClassName="flex flex-col gap-12">
-          <SectionHeading title="Meet Our Team" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Rise key={i}>
-                <GlassCard className="flex h-full flex-col gap-5 p-6">
-                  <ImageSlot
-                    caption="IMG: team avatar — upload"
-                    alt="Portrait of a team member — About — MOTSB2B"
-                    width={400}
-                    height={400}
-                  />
-                  <Placeholder label={`[REPLACE — name/role ${i + 1}]`} />
-                </GlassCard>
-              </Rise>
-            ))}
-          </div>
-        </Section>
+        {/* 3 — OUR TEAM (hidden for now) */}
+
 
         {/* 4 — FINAL CTA */}
         <ServiceFinalCta heading="Build Your B2B Pipeline" ctaLabel="Get a B2B Pipeline" />
