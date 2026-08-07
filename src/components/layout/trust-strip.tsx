@@ -10,18 +10,11 @@ export function TrustStrip() {
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
               Clients
             </span>
-            <div className="flex flex-wrap gap-2">
-              {[1, 2, 3, 4].map((i) => (
-                <span
-                  key={i}
-                  className="flex h-9 w-24 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[0.65rem] uppercase tracking-[0.1em] text-text-muted"
-                >
-                  Logo
-                </span>
-              ))}
-            </div>
-            <span className="text-xs text-text-muted">[REPLACE — client logos]</span>
+            <p className="text-sm text-text-body">
+              Trusted by B2B teams across manufacturing, engineering and energy.
+            </p>
           </div>
+
 
           <div className="flex flex-col gap-2 md:border-l md:border-[var(--border-soft)] md:pl-8">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
