@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as IndustriesEngineeringProductsRouteImport } from './routes/industries.engineering-products'
+import { Route as IndustriesManufacturingIndustrialMachineryRouteImport } from './routes/industries.manufacturing-industrial-machinery'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
@@ -22,6 +24,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesEngineeringProductsRoute =
+  IndustriesEngineeringProductsRouteImport.update({
+    id: '/industries/engineering-products',
+    path: '/industries/engineering-products',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesManufacturingIndustrialMachineryRoute =
+  IndustriesManufacturingIndustrialMachineryRouteImport.update({
+    id: '/industries/manufacturing-industrial-machinery',
+    path: '/industries/manufacturing-industrial-machinery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesAccountBasedMarketingRoute =
   ServicesAccountBasedMarketingRouteImport.update({
     id: '/services/account-based-marketing',
@@ -61,6 +75,8 @@ const ServicesSalesOutsourcingRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -70,6 +86,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -80,6 +98,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/industries/engineering-products': typeof IndustriesEngineeringProductsRoute
+  '/industries/manufacturing-industrial-machinery': typeof IndustriesManufacturingIndustrialMachineryRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -91,6 +111,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/industries/engineering-products'
+    | '/industries/manufacturing-industrial-machinery'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -100,6 +122,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/industries/engineering-products'
+    | '/industries/manufacturing-industrial-machinery'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -109,6 +133,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/industries/engineering-products'
+    | '/industries/manufacturing-industrial-machinery'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -119,6 +145,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  IndustriesEngineeringProductsRoute: typeof IndustriesEngineeringProductsRoute
+  IndustriesManufacturingIndustrialMachineryRoute: typeof IndustriesManufacturingIndustrialMachineryRoute
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
   ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
@@ -134,6 +162,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/engineering-products': {
+      id: '/industries/engineering-products'
+      path: '/industries/engineering-products'
+      fullPath: '/industries/engineering-products'
+      preLoaderRoute: typeof IndustriesEngineeringProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/manufacturing-industrial-machinery': {
+      id: '/industries/manufacturing-industrial-machinery'
+      path: '/industries/manufacturing-industrial-machinery'
+      fullPath: '/industries/manufacturing-industrial-machinery'
+      preLoaderRoute: typeof IndustriesManufacturingIndustrialMachineryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/account-based-marketing': {
@@ -183,6 +225,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  IndustriesEngineeringProductsRoute: IndustriesEngineeringProductsRoute,
+  IndustriesManufacturingIndustrialMachineryRoute:
+    IndustriesManufacturingIndustrialMachineryRoute,
   ServicesAccountBasedMarketingRoute: ServicesAccountBasedMarketingRoute,
   ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
