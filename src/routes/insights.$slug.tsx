@@ -6,7 +6,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { ServiceFinalCta } from "@/components/service/sections";
-import { getInsightPost } from "@/content/insights";
+import { getInsightPost, type Block } from "@/content/insights";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => {
@@ -88,7 +88,7 @@ function InsightPostPage() {
           <Rise>
             <GlassCard hover={false} className="p-8 md:p-12">
               <article className="flex flex-col gap-5">
-                {post.body.map((block, i) =>
+                {post.body.map((block: Block, i: number) =>
                   block.type === "h2" ? (
                     <h2 key={i} className="mt-4 text-[1.35rem] md:text-[1.6rem]">
                       {block.text}
