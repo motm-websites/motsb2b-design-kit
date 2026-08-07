@@ -5,7 +5,7 @@ export function Pill({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        "glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-tight text-text-body",
+        "inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent",
         className,
       )}
       {...props}
