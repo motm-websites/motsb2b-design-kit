@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
+import { Route as ServicesSalesOutsourcingRouteImport } from './routes/services.sales-outsourcing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,18 +38,26 @@ const ServicesB2bLeadGenerationRoute =
     path: '/services/b2b-lead-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesSalesOutsourcingRoute =
+  ServicesSalesOutsourcingRouteImport.update({
+    id: '/services/sales-outsourcing',
+    path: '/services/sales-outsourcing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -56,6 +65,7 @@ export interface FileRoutesById {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -64,18 +74,21 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/sales-outsourcing'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/sales-outsourcing'
   id:
     | '__root__'
     | '/'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/sales-outsourcing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,6 +96,7 @@ export interface RootRouteChildren {
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
   ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
+  ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,6 +129,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesB2bLeadGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/sales-outsourcing': {
+      id: '/services/sales-outsourcing'
+      path: '/services/sales-outsourcing'
+      fullPath: '/services/sales-outsourcing'
+      preLoaderRoute: typeof ServicesSalesOutsourcingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -123,6 +144,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesAccountBasedMarketingRoute: ServicesAccountBasedMarketingRoute,
   ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
+  ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
