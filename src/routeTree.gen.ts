@@ -12,7 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ModelComparisonRouteImport } from './routes/model-comparison'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesB2bTechnologySaasRouteImport } from './routes/industries.b2b-technology-saas'
 import { Route as IndustriesElectronicsElectricalsRouteImport } from './routes/industries.electronics-electricals'
@@ -23,6 +27,8 @@ import { Route as IndustriesManufacturingIndustrialMachineryRouteImport } from '
 import { Route as IndustriesPackagingEquipmentRouteImport } from './routes/industries.packaging-equipment'
 import { Route as IndustriesPrecisionManufacturingEngineeringRouteImport } from './routes/industries.precision-manufacturing-engineering'
 import { Route as IndustriesPumpsValvesCompressorsRouteImport } from './routes/industries.pumps-valves-compressors'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
@@ -46,9 +52,29 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudiesRoute = CaseStudiesRouteImport.update({
+  id: '/case-studies',
+  path: '/case-studies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelComparisonRoute = ModelComparisonRouteImport.update({
+  id: '/model-comparison',
+  path: '/model-comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
@@ -110,6 +136,16 @@ const IndustriesPumpsValvesCompressorsRoute =
     path: '/industries/pumps-valves-compressors',
     getParentRoute: () => rootRouteImport,
   } as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights/$slug',
+  path: '/insights/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -156,7 +192,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/model-comparison': typeof ModelComparisonRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -166,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -173,13 +214,18 @@ export interface FileRoutesByFullPath {
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/model-comparison': typeof ModelComparisonRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -189,6 +235,7 @@ export interface FileRoutesByTo {
   '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -196,6 +243,7 @@ export interface FileRoutesByTo {
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
   '/industries': typeof IndustriesIndexRoute
+  '/insights': typeof InsightsIndexRoute
   '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
@@ -203,7 +251,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/contact': typeof ContactRoute
+  '/model-comparison': typeof ModelComparisonRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/industries/b2b-technology-saas': typeof IndustriesB2bTechnologySaasRoute
   '/industries/electronics-electricals': typeof IndustriesElectronicsElectricalsRoute
   '/industries/energy-renewables': typeof IndustriesEnergyRenewablesRoute
@@ -213,6 +265,7 @@ export interface FileRoutesById {
   '/industries/packaging-equipment': typeof IndustriesPackagingEquipmentRoute
   '/industries/precision-manufacturing-engineering': typeof IndustriesPrecisionManufacturingEngineeringRoute
   '/industries/pumps-valves-compressors': typeof IndustriesPumpsValvesCompressorsRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
@@ -220,6 +273,7 @@ export interface FileRoutesById {
   '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -228,7 +282,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
+    | '/case-studies'
     | '/contact'
+    | '/model-comparison'
+    | '/privacy'
+    | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -238,6 +296,7 @@ export interface FileRouteTypes {
     | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
+    | '/insights/$slug'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -245,13 +304,18 @@ export interface FileRouteTypes {
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
     | '/industries/'
+    | '/insights/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/careers'
+    | '/case-studies'
     | '/contact'
+    | '/model-comparison'
+    | '/privacy'
+    | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -261,6 +325,7 @@ export interface FileRouteTypes {
     | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
+    | '/insights/$slug'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -268,13 +333,18 @@ export interface FileRouteTypes {
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
     | '/industries'
+    | '/insights'
     | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/careers'
+    | '/case-studies'
     | '/contact'
+    | '/model-comparison'
+    | '/privacy'
+    | '/terms'
     | '/industries/b2b-technology-saas'
     | '/industries/electronics-electricals'
     | '/industries/energy-renewables'
@@ -284,6 +354,7 @@ export interface FileRouteTypes {
     | '/industries/packaging-equipment'
     | '/industries/precision-manufacturing-engineering'
     | '/industries/pumps-valves-compressors'
+    | '/insights/$slug'
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
@@ -291,6 +362,7 @@ export interface FileRouteTypes {
     | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
     | '/industries/'
+    | '/insights/'
     | '/services/'
   fileRoutesById: FileRoutesById
 }
@@ -298,7 +370,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
+  CaseStudiesRoute: typeof CaseStudiesRoute
   ContactRoute: typeof ContactRoute
+  ModelComparisonRoute: typeof ModelComparisonRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   IndustriesB2bTechnologySaasRoute: typeof IndustriesB2bTechnologySaasRoute
   IndustriesElectronicsElectricalsRoute: typeof IndustriesElectronicsElectricalsRoute
   IndustriesEnergyRenewablesRoute: typeof IndustriesEnergyRenewablesRoute
@@ -308,6 +384,7 @@ export interface RootRouteChildren {
   IndustriesPackagingEquipmentRoute: typeof IndustriesPackagingEquipmentRoute
   IndustriesPrecisionManufacturingEngineeringRoute: typeof IndustriesPrecisionManufacturingEngineeringRoute
   IndustriesPumpsValvesCompressorsRoute: typeof IndustriesPumpsValvesCompressorsRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
   ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
@@ -315,6 +392,7 @@ export interface RootRouteChildren {
   ServicesMarketResearchAccountMappingRoute: typeof ServicesMarketResearchAccountMappingRoute
   ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -341,11 +419,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-studies': {
+      id: '/case-studies'
+      path: '/case-studies'
+      fullPath: '/case-studies'
+      preLoaderRoute: typeof CaseStudiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/model-comparison': {
+      id: '/model-comparison'
+      path: '/model-comparison'
+      fullPath: '/model-comparison'
+      preLoaderRoute: typeof ModelComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/': {
@@ -418,6 +524,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesPumpsValvesCompressorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -474,7 +594,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
+  CaseStudiesRoute: CaseStudiesRoute,
   ContactRoute: ContactRoute,
+  ModelComparisonRoute: ModelComparisonRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   IndustriesB2bTechnologySaasRoute: IndustriesB2bTechnologySaasRoute,
   IndustriesElectronicsElectricalsRoute: IndustriesElectronicsElectricalsRoute,
   IndustriesEnergyRenewablesRoute: IndustriesEnergyRenewablesRoute,
@@ -487,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesPrecisionManufacturingEngineeringRoute:
     IndustriesPrecisionManufacturingEngineeringRoute,
   IndustriesPumpsValvesCompressorsRoute: IndustriesPumpsValvesCompressorsRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
   ServicesAccountBasedMarketingRoute: ServicesAccountBasedMarketingRoute,
   ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
@@ -496,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
     ServicesMarketResearchAccountMappingRoute,
   ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
