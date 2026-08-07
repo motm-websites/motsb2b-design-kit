@@ -150,7 +150,11 @@ function AccountBasedMarketingPage() {
 
         <ServiceCardGrid title="Why Partner With Us?" items={PARTNER} />
 
-        <ServiceCaseStudies title="Proven Account Based Marketing Results" />
+        <ServiceCaseStudies
+          title="Proven Account Based Marketing Results"
+          imageAlt="Reviewing target account campaign results with a client team — Account-Based Marketing — MOTSB2B"
+        />
+
 
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
