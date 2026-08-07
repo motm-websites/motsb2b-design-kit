@@ -71,8 +71,6 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <div className="relative min-h-screen">
-      <div className="mesh-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
       <Nav />
       <main>
         {/* 1 — HERO */}

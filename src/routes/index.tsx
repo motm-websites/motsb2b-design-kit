@@ -180,8 +180,6 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <div className="mesh-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
 
       <Nav />
 

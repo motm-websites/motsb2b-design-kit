@@ -123,8 +123,6 @@ export const Route = createFileRoute("/industries/b2b-technology-saas")({
 function B2bTechnologySaasPage() {
   return (
     <div className="relative min-h-screen">
-      <div className="mesh-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
       <Nav />
       <main>
         <IndustryHero

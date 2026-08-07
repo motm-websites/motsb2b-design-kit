@@ -129,8 +129,6 @@ export const Route = createFileRoute("/services/market-research-account-mapping"
 function MarketResearchPage() {
   return (
     <div className="relative min-h-screen">
-      <div className="mesh-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
       <Nav />
       <main>
         <ServiceHero

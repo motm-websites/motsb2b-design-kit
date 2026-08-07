@@ -134,8 +134,6 @@ export const Route = createFileRoute("/services/digital-visibility-authority")({
 function DigitalVisibilityPage() {
   return (
     <div className="relative min-h-screen">
-      <div className="mesh-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
       <Nav />
       <main>
         <ServiceHero
