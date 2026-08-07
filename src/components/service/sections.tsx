@@ -280,16 +280,47 @@ export function ServiceRevealSplit({
 
 /* ------------------------------------------------- COMPARISON TABLE ---- */
 
+export function ServiceStatsStrip({
+  title,
+  items,
+}: {
+  title: string;
+  items: { metric: string; label: string; body: string }[];
+}) {
+  return (
+    <Section innerClassName="flex flex-col gap-12">
+      <SectionHeading title={title} />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item) => (
+          <Rise key={item.label}>
+            <GlassCard className="flex h-full flex-col gap-3 p-7">
+              <span className="text-4xl font-semibold tracking-tight text-accent">
+                {item.metric}
+              </span>
+              <h3 className="text-[1.05rem]">{item.label}</h3>
+              <p className="text-sm text-text-body">{item.body}</p>
+            </GlassCard>
+          </Rise>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function ServiceComparisonTable({
   title,
   leftHeader,
   rightHeader,
   rows = 5,
+  leftRowLabel,
+  rightRowLabel,
 }: {
   title: string;
   leftHeader: string;
   rightHeader: string;
   rows?: number;
+  leftRowLabel?: string;
+  rightRowLabel?: string;
 }) {
   return (
     <Section innerClassName="flex flex-col gap-12">
@@ -311,11 +342,21 @@ export function ServiceComparisonTable({
               {Array.from({ length: rows }).map((_, i) => (
                 <tr key={i} className="border-b border-[var(--border-soft)] last:border-b-0">
                   <td className="px-6 py-5 align-top md:px-8">
-                    <Placeholder label={`[REPLACE — comparison point ${i + 1}: generic agencies]`} />
+                    <Placeholder label={`[REPLACE — row ${i + 1}: ${leftRowLabel ?? "generic agencies"}]`} />
                   </td>
                   <td className="border-l border-[var(--border-soft)] bg-accent/[0.03] px-6 py-5 align-top md:px-8">
-                    <Placeholder label={`[REPLACE — comparison point ${i + 1}: our approach]`} />
+                    <Placeholder label={`[REPLACE — row ${i + 1}: ${rightRowLabel ?? "our approach"}]`} />
                   </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
+
                 </tr>
               ))}
             </tbody>
