@@ -1,26 +1,31 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 import { ImageSlot } from "@/components/ui/image-slot";
-import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
-
-const DESCRIPTION =
-  "Strategies, trends, and lessons in B2B lead generation, appointment setting, and sales execution from the MOTSB2B team.";
+import { getInsightPost } from "@/content/insights";
 
 export const Route = createFileRoute("/insights/$slug")({
-  head: ({ params }) => {
+  loader: ({ params }) => {
+    const post = getInsightPost(params.slug);
+    if (!post) throw notFound();
+    return { post };
+  },
+  head: ({ params, loaderData }) => {
     const path = `/insights/${params.slug}`;
-    const title = "B2B Growth Insights — MOTSB2B";
+    if (!loaderData) {
+      return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }] };
+    }
+    const { post } = loaderData;
     return {
       meta: [
-        { title },
-        { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: title },
-        { property: "og:description", content: DESCRIPTION },
+        { title: post.metaTitle },
+        { name: "description", content: post.metaDescription },
+        { property: "og:title", content: post.metaTitle },
+        { property: "og:description", content: post.metaDescription },
         { property: "og:type", content: "article" },
         { property: "og:url", content: path },
         { name: "twitter:card", content: "summary_large_image" },
@@ -32,9 +37,11 @@ export const Route = createFileRoute("/insights/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
-            headline: title,
-            description: DESCRIPTION,
+            headline: post.title,
+            description: post.metaDescription,
+            datePublished: post.dateISO,
             url: path,
+            author: { "@type": "Organization", name: "MOTSB2B" },
             publisher: { "@type": "Organization", name: "MOTSB2B" },
           }),
         },
@@ -45,6 +52,8 @@ export const Route = createFileRoute("/insights/$slug")({
 });
 
 function InsightPostPage() {
+  const { post } = Route.useLoaderData();
+
   return (
     <div className="relative min-h-screen">
       <Nav />
@@ -60,15 +69,15 @@ function InsightPostPage() {
             </Pill>
           </Rise>
           <Rise className="w-full">
-            <Placeholder label="[REPLACE — post title]" className="w-full" />
+            <h1 className="text-balance">{post.title}</h1>
           </Rise>
           <Rise className="w-full">
-            <Placeholder label="[REPLACE — post date and author]" className="w-full" />
+            <p className="text-sm text-text-muted">{post.date}</p>
           </Rise>
           <Rise className="w-full">
             <ImageSlot
               caption="IMG: post hero — upload"
-              alt="Illustrating a B2B growth topic — Insights — MOTSB2B"
+              alt={post.coverAlt}
               width={1280}
               height={720}
             />
@@ -78,8 +87,25 @@ function InsightPostPage() {
         <Section innerClassName="flex flex-col gap-8">
           <Rise>
             <GlassCard hover={false} className="p-8 md:p-12">
-              <Placeholder label="[REPLACE — post body]" className="min-h-72" />
+              <article className="flex flex-col gap-5">
+                {post.body.map((block, i) =>
+                  block.type === "h2" ? (
+                    <h2 key={i} className="mt-4 text-[1.35rem] md:text-[1.6rem]">
+                      {block.text}
+                    </h2>
+                  ) : (
+                    <p key={i} className="text-[1.0625rem] leading-relaxed text-text-body">
+                      {block.text}
+                    </p>
+                  ),
+                )}
+              </article>
             </GlassCard>
+          </Rise>
+          <Rise>
+            <Link to="/insights" className="text-sm font-medium text-accent">
+              ← Back to Insights
+            </Link>
           </Rise>
         </Section>
 
