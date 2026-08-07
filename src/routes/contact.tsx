@@ -162,27 +162,43 @@ function ContactPage() {
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                   Email
                 </span>
-                <Placeholder label="[REPLACE — email]" />
+                <a
+                  href="mailto:hello@motm.tech"
+                  className="text-[1.0625rem] text-text-body transition-colors hover:text-accent"
+                >
+                  hello@motm.tech
+                </a>
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                   Phone
                 </span>
-                <Placeholder label="[REPLACE — phone]" />
+                <a
+                  href="tel:+918885831688"
+                  className="text-[1.0625rem] text-text-body transition-colors hover:text-accent"
+                >
+                  +91 8885831688
+                </a>
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                   Address
                 </span>
-                <Placeholder label="[REPLACE — address]" />
+                <address className="not-italic text-[1.0625rem] leading-relaxed text-text-body">
+                  Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat
+                  No.-1337/1, Pune-Nagar Road, Wagholi, Pune-412207
+                </address>
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                   Map
                 </span>
-                <Placeholder
-                  label="[REPLACE — iframe embed]"
-                  className="min-h-[220px]"
+                <iframe
+                  title="MOTSB2B office location — Wagholi, Pune — MOTSB2B"
+                  src="https://www.google.com/maps?q=Reality%20Warehousing%20Pvt%20Ltd%2C%20Pune-Nagar%20Road%2C%20Wagholi%2C%20Pune-412207&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-[240px] w-full rounded-[14px] border border-[var(--border-soft)]"
                 />
               </div>
               <div className="flex flex-col gap-3">
@@ -206,10 +222,10 @@ function ContactPage() {
                     </a>
                   ))}
                 </div>
-                <Placeholder label="[REPLACE — links]" />
               </div>
             </GlassCard>
           </Rise>
+
         </Section>
       </main>
       <Footer />
