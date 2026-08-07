@@ -1,0 +1,169 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/layout/nav";
+import { Footer } from "@/components/layout/footer";
+import { TrustStrip } from "@/components/layout/trust-strip";
+import {
+  IndustryCardGrid,
+  IndustryCaseStudies,
+  IndustryFaqs,
+  IndustryFinalCta,
+  IndustryHero,
+  IndustryTable,
+} from "@/components/industry/sections";
+
+const TITLE = "B2B Lead Generation for Engineering Products Companies | MOTSB2B";
+const DESCRIPTION =
+  "Accelerate sales for your engineering products business with B2B lead generation, appointment setting, ABM, sales outsourcing, and market research services across India.";
+const PATH = "/industries/engineering-products";
+
+const SOLUTIONS = [
+  {
+    title: "B2B Lead Generation",
+    body: "We identify target companies, build verified prospect lists, and generate qualified B2B leads that match your ideal customer profile.",
+  },
+  {
+    title: "Appointment Setting",
+    body: "We engage target prospects through personalized outreach and schedule meetings with key decision-makers, so your sales team can focus on closing deals.",
+  },
+  {
+    title: "Account Based Marketing",
+    body: "We create personalized ABM campaigns that engage key decision-makers and accelerate complex B2B sales.",
+  },
+  {
+    title: "Market Research & Account Mapping",
+    body: "Gain actionable insights into target industries, competitors, and buying organizations with data-driven market research and account mapping.",
+  },
+  {
+    title: "Sales Outsourcing",
+    body: "Expand your sales team with experienced B2B professionals who manage prospecting, lead qualification, follow-ups, and pipeline management.",
+  },
+  {
+    title: "Digital Visibility & Authority",
+    body: "Strengthen your online presence with SEO, content marketing, LinkedIn, and thought leadership that positions your engineering brand as a trusted industry partner.",
+  },
+];
+
+const OUTCOMES = [
+  {
+    title: "Generate More Qualified Leads",
+    body: "Reach the right engineering decision-makers and create a predictable pipeline of high-intent opportunities.",
+  },
+  {
+    title: "Accelerate Sales Cycles",
+    body: "Build stronger positioning and targeted campaigns that move prospects from awareness to purchase faster.",
+  },
+  {
+    title: "Increase Market Visibility",
+    body: "Strengthen brand presence among engineering leaders, buyers, and industry stakeholders.",
+  },
+  {
+    title: "Drive Sustainable Revenue Growth",
+    body: "Create scalable demand generation strategies that improve customer acquisition and long-term growth.",
+  },
+];
+
+/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
+const FAQS: { q: string; a: string }[] = [];
+
+const SERVICE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "B2B Lead Generation for Engineering Products Companies",
+  serviceType: "B2B Lead Generation",
+  description: DESCRIPTION,
+  areaServed: "IN",
+  url: PATH,
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+};
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+export const Route = createFileRoute("/industries/engineering-products")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: PATH },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: PATH }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(SERVICE_SCHEMA) },
+      ...(FAQS.length
+        ? [{ type: "application/ld+json", children: JSON.stringify(FAQ_SCHEMA) }]
+        : []),
+    ],
+  }),
+  component: EngineeringProductsPage,
+});
+
+function EngineeringProductsPage() {
+  return (
+    <div className="relative min-h-screen mesh-bg noise-overlay">
+      <Nav />
+      <main>
+        <IndustryHero
+          eyebrow="Engineering Products"
+          h1="B2B Growth Solutions for Engineering Products Companies"
+          h2="Drive Qualified B2B Leads & Accelerate Sales for Your Engineering Products Business"
+          body="Engineering products companies need a steady pipeline of qualified B2B buyers to grow. Our solutions help manufacturers and suppliers generate qualified leads, engage target accounts, and accelerate sales through lead generation, ABM, appointment setting, and sales outsourcing."
+          ctaLabel="Find New Business Opportunities"
+          image={{
+            width: 1280,
+            height: 960,
+            caption: "IMG: engineering products hero — upload",
+            alt: "Reviewing engineering product sales pipeline data — Engineering Products — MOTSB2B",
+          }}
+        />
+
+        <TrustStrip />
+
+        <IndustryTable
+          title="Key Decision-Makers in Engineering Product Companies"
+          leftHeader="Role"
+          rightHeader="What They Care About"
+          rows={5}
+          leftRowLabel="role"
+          rightRowLabel="what they care about"
+        />
+
+        <IndustryCardGrid
+          title="B2B Lead Generation & Sales Solutions for Engineering Products"
+          items={SOLUTIONS}
+          numbered
+        />
+
+        <IndustryCardGrid
+          title="Growth Outcomes We Help Engineering Product Companies Achieve"
+          items={OUTCOMES}
+          numbered
+          columns={2}
+        />
+
+        <IndustryCaseStudies
+          title="Proven B2B Engineering Products Lead Generation Results"
+          imageAlt="Reviewing engineering products campaign results with a client team — Engineering Products — MOTSB2B"
+        />
+
+        <IndustryFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <IndustryFinalCta
+          heading="Discuss Your Growth Opportunities With Our Experts"
+          ctaLabel="Discuss Your Growth Opportunities With Our Experts"
+        />
+      </main>
+      <Footer />
+    </div>
+  );
+}
