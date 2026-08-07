@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesAccountBasedMarketingRouteImport } from './routes/services.account-based-marketing'
 import { Route as ServicesB2bAppointmentSettingRouteImport } from './routes/services.b2b-appointment-setting'
 import { Route as ServicesB2bLeadGenerationRouteImport } from './routes/services.b2b-lead-generation'
+import { Route as ServicesMarketResearchAccountMappingRouteImport } from './routes/services.market-research-account-mapping'
 import { Route as ServicesSalesOutsourcingRouteImport } from './routes/services.sales-outsourcing'
 
 const IndexRoute = IndexRouteImport.update({
@@ -38,6 +39,12 @@ const ServicesB2bLeadGenerationRoute =
     path: '/services/b2b-lead-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesMarketResearchAccountMappingRoute =
+  ServicesMarketResearchAccountMappingRouteImport.update({
+    id: '/services/market-research-account-mapping',
+    path: '/services/market-research-account-mapping',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesSalesOutsourcingRoute =
   ServicesSalesOutsourcingRouteImport.update({
     id: '/services/sales-outsourcing',
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRoutesByTo {
@@ -57,6 +65,7 @@ export interface FileRoutesByTo {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRoutesById {
@@ -65,6 +74,7 @@ export interface FileRoutesById {
   '/services/account-based-marketing': typeof ServicesAccountBasedMarketingRoute
   '/services/b2b-appointment-setting': typeof ServicesB2bAppointmentSettingRoute
   '/services/b2b-lead-generation': typeof ServicesB2bLeadGenerationRoute
+  '/services/market-research-account-mapping': typeof ServicesMarketResearchAccountMappingRoute
   '/services/sales-outsourcing': typeof ServicesSalesOutsourcingRoute
 }
 export interface FileRouteTypes {
@@ -74,6 +84,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -81,6 +92,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   id:
     | '__root__'
@@ -88,6 +100,7 @@ export interface FileRouteTypes {
     | '/services/account-based-marketing'
     | '/services/b2b-appointment-setting'
     | '/services/b2b-lead-generation'
+    | '/services/market-research-account-mapping'
     | '/services/sales-outsourcing'
   fileRoutesById: FileRoutesById
 }
@@ -96,6 +109,7 @@ export interface RootRouteChildren {
   ServicesAccountBasedMarketingRoute: typeof ServicesAccountBasedMarketingRoute
   ServicesB2bAppointmentSettingRoute: typeof ServicesB2bAppointmentSettingRoute
   ServicesB2bLeadGenerationRoute: typeof ServicesB2bLeadGenerationRoute
+  ServicesMarketResearchAccountMappingRoute: typeof ServicesMarketResearchAccountMappingRoute
   ServicesSalesOutsourcingRoute: typeof ServicesSalesOutsourcingRoute
 }
 
@@ -129,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesB2bLeadGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/market-research-account-mapping': {
+      id: '/services/market-research-account-mapping'
+      path: '/services/market-research-account-mapping'
+      fullPath: '/services/market-research-account-mapping'
+      preLoaderRoute: typeof ServicesMarketResearchAccountMappingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/sales-outsourcing': {
       id: '/services/sales-outsourcing'
       path: '/services/sales-outsourcing'
@@ -144,6 +165,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesAccountBasedMarketingRoute: ServicesAccountBasedMarketingRoute,
   ServicesB2bAppointmentSettingRoute: ServicesB2bAppointmentSettingRoute,
   ServicesB2bLeadGenerationRoute: ServicesB2bLeadGenerationRoute,
+  ServicesMarketResearchAccountMappingRoute:
+    ServicesMarketResearchAccountMappingRoute,
   ServicesSalesOutsourcingRoute: ServicesSalesOutsourcingRoute,
 }
 export const routeTree = rootRouteImport
