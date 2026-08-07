@@ -122,7 +122,7 @@ export const Route = createFileRoute("/industries/pumps-valves-compressors")({
 
 function PumpsValvesCompressorsPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <IndustryHero

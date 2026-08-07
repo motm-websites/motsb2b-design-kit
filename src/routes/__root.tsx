@@ -115,9 +115,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <div className="mesh-bg" aria-hidden />
+        <div className="noise-overlay" aria-hidden />
         {children}
         <Scripts />
       </body>
+
+
     </html>
   );
 }

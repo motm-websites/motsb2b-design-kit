@@ -115,7 +115,7 @@ export const Route = createFileRoute("/services/account-based-marketing")({
 
 function AccountBasedMarketingPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <ServiceHero

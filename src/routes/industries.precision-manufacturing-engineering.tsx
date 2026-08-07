@@ -103,7 +103,7 @@ export const Route = createFileRoute("/industries/precision-manufacturing-engine
 
 function PrecisionManufacturingPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <IndustryHero

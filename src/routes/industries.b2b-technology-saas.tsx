@@ -122,7 +122,7 @@ export const Route = createFileRoute("/industries/b2b-technology-saas")({
 
 function B2bTechnologySaasPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <IndustryHero

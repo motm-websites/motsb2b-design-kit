@@ -129,7 +129,7 @@ export const Route = createFileRoute("/industries/manufacturing-industrial-machi
 
 function ManufacturingPage() {
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <IndustryHero

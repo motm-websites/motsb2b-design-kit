@@ -129,7 +129,7 @@ function SalesOutsourcingPage() {
   const [active, setActive] = useState(0);
 
   return (
-    <div className="relative min-h-screen mesh-bg noise-overlay">
+    <div className="relative min-h-screen">
       <Nav />
       <main>
         <ServiceHero
