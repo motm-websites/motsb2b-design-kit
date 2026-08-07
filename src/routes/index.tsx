@@ -259,7 +259,7 @@ function Home() {
                   {["Manufacturing", "Energy", "Electronics", "SaaS"].map((i) => (
                     <span
                       key={i}
-                      className="rounded-full border border-[var(--border-soft)] bg-white/[0.045] px-3 py-1.5 text-xs text-text-body"
+                      className="rounded-full border border-[var(--border-soft)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-text-body"
                     >
                       {i}
                     </span>
@@ -291,7 +291,7 @@ function Home() {
               <Rise key={label} className="min-w-[80%] snap-start sm:min-w-[55%] md:min-w-0">
                 <a href={href} className="block h-full">
                   <GlassCard className="group flex h-full flex-col gap-4 p-7">
-                    <span className="inline-flex size-10 items-center justify-center rounded-[14px] bg-white/5">
+                    <span className="inline-flex size-10 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
                       <Icon className="size-4 text-accent glow-accent" />
                     </span>
                     <h3 className="text-[1.25rem]">{label}</h3>
@@ -319,7 +319,7 @@ function Home() {
               <Rise key={label}>
                 <a href={href} className="block h-full">
                   <GlassCard className="flex h-full items-center gap-4 p-5">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-white/5">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
                       <Icon className="size-4 text-accent glow-accent" />
                     </span>
                     <span className="text-sm font-medium text-text">{label}</span>
@@ -337,7 +337,7 @@ function Home() {
             <GlassCard className="grid gap-6 p-8 md:grid-cols-2" hover={false}>
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex gap-4">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-white/5">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-[var(--hover-tint)]">
                     <span className="size-2 rounded-full bg-accent glow-accent" />
                   </span>
                   <Placeholder
@@ -362,7 +362,7 @@ function Home() {
               <Rise key={i}>
                 <a href="/case-studies" className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/10] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-white/[0.02] text-xs text-text-muted">
+                    <div className="flex aspect-[16/10] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
                       [REPLACE — thumbnail]
                     </div>
                     <span className="text-3xl font-semibold tracking-[-0.02em] text-text">
@@ -390,7 +390,7 @@ function Home() {
               <Rise key={i}>
                 <a href="/insights" className="block h-full">
                   <GlassCard className="flex h-full flex-col gap-5 p-6">
-                    <div className="flex aspect-[16/9] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-white/[0.02] text-xs text-text-muted">
+                    <div className="flex aspect-[16/9] items-center justify-center rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] text-xs text-text-muted">
                       [REPLACE — post thumbnail]
                     </div>
                     <span className="text-xs uppercase tracking-[0.14em] text-text-muted">

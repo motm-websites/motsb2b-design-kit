@@ -200,7 +200,7 @@ function ContactPage() {
                       key={label}
                       href="#"
                       aria-label={label}
-                      className="inline-flex size-10 items-center justify-center rounded-full bg-white/5 text-text-body transition-colors hover:text-accent"
+                      className="inline-flex size-10 items-center justify-center rounded-full bg-[var(--hover-tint)] text-text-body transition-colors hover:text-accent"
                     >
                       <Icon className="size-4" />
                     </a>

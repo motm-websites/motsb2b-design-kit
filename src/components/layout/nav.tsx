@@ -70,7 +70,7 @@ export function Nav() {
                   type="button"
                   aria-expanded={open === l.label}
                   onClick={() => setOpen(open === l.label ? null : l.label)}
-                  className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                  className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
                 >
                   {l.label}
                   <ChevronDown
@@ -90,7 +90,7 @@ export function Nav() {
                         <a
                           key={c.label}
                           href={c.href}
-                          className="block rounded-[10px] px-3 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                          className="block rounded-[10px] px-3 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
                         >
                           {c.label}
                         </a>
@@ -103,7 +103,7 @@ export function Nav() {
               <Link
                 key={l.label}
                 to="/"
-                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
               >
                 {l.label}
               </Link>
@@ -111,7 +111,7 @@ export function Nav() {
               <a
                 key={l.label}
                 href={l.href}
-                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-white/5 hover:text-text"
+                className="rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
               >
                 {l.label}
               </a>
@@ -127,7 +127,7 @@ export function Nav() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-full p-2 text-text-body transition-colors hover:bg-white/5 hover:text-text lg:hidden"
+            className="rounded-full p-2 text-text-body transition-colors hover:bg-[var(--hover-tint)] hover:text-text lg:hidden"
           >
             {mobileOpen ? <Menu className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -151,7 +151,7 @@ export function Nav() {
               <div key={l.label}>
                 <a
                   href={l.href}
-                  className="block rounded-[10px] px-3 py-2 text-sm text-text-body hover:bg-white/5 hover:text-text"
+                  className="block rounded-[10px] px-3 py-2 text-sm text-text-body hover:bg-[var(--hover-tint)] hover:text-text"
                 >
                   {l.label}
                 </a>
