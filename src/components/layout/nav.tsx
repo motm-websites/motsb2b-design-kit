@@ -43,21 +43,21 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-on-light)] bg-[var(--bg-light)]">
       <nav
         className={cn(
-          "mx-auto flex w-full max-w-[1200px] items-center justify-between rounded-full border border-[var(--border-soft)] px-4 transition-all duration-300 md:px-6",
-          scrolled
-            ? "bg-[var(--glass-fill-2)] py-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_10px_36px_-10px_rgba(0,0,0,0.75)]"
-            : "bg-[var(--glass-fill)] py-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]",
+          "mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 transition-all duration-200 md:px-8",
+          scrolled ? "py-3" : "py-4",
         )}
-        style={{ backdropFilter: `blur(${scrolled ? 24 : 18}px) saturate(140%)` }}
         aria-label="Primary"
       >
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="size-2.5 rounded-full bg-accent glow-accent" />
-          <span className="text-[0.95rem] font-semibold tracking-[-0.02em] text-text">MOTSB2B</span>
+          <span className="size-2.5 rounded-full bg-accent" />
+          <span className="text-[1rem] font-bold tracking-[-0.03em] text-[var(--text-dark)]">
+            MOTSB2B
+          </span>
         </Link>
+
 
         <div
           className="hidden items-center gap-0.5 lg:flex"
