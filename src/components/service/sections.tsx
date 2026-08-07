@@ -262,8 +262,9 @@ export function ServiceRevealSplit({
         </div>
         <Rise className="h-full">
           <GlassCard hover={false} className="flex h-full min-h-[220px] flex-col justify-center gap-4 p-10">
-            <h3 className="text-[1.35rem]">{items[active].label}</h3>
-            <p className="text-[1.0625rem] text-text-body">{items[active].text}</p>
+            <h3 className="text-[1.35rem]">{items[active]?.label}</h3>
+            <p className="text-[1.0625rem] text-text-body">{items[active]?.text}</p>
+
           </GlassCard>
         </Rise>
       </div>
