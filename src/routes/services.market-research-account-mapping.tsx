@@ -30,22 +30,22 @@ const CLOSING = [
 
 const STATS = [
   {
-    metric: "x%",
+    metric: "85%",
     label: "Higher Targeting Accuracy",
     body: "Focus resources on accounts that match your ideal customer profile.",
   },
   {
-    metric: "x hrs",
+    metric: "40+ hrs",
     label: "Research Saved Per Campaign",
     body: "Free your team from manual list-building and data hunting.",
   },
   {
-    metric: "x%",
+    metric: "2x",
     label: "Better Conversion Potential",
     body: "Reach the right accounts and decision-makers from day one.",
   },
   {
-    metric: "Numbers",
+    metric: "250+",
     label: "High-Value Accounts Mapped",
     body: "Build a prioritized pipeline of accounts worth pursuing.",
   },
