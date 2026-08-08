@@ -7,6 +7,7 @@ import {
   ServiceCardGrid,
   ServiceCaseStudies,
   ServiceChipRow,
+  ServiceFaqs,
   ServiceFinalCta,
   ServiceHero,
   ServiceRevealSplit,
@@ -217,6 +218,8 @@ function LeadGenerationPage() {
         <ServiceCaseStudies title="Proven B2B Lead Generation Results" />
 
         <ServiceTestimonials title="Success Stories From Our Clients" />
+
+        <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <Section>
           <Rise>

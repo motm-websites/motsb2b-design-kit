@@ -9,6 +9,7 @@ import {
   ServiceFaqs,
   ServiceFinalCta,
   ServiceHero,
+  ServiceProse,
   ServiceStatsStrip,
 } from "@/components/service/sections";
 
@@ -16,6 +17,16 @@ const TITLE = "Account-Based Marketing Services in India | MotSB2B";
 const DESCRIPTION =
   "Grow your B2B pipeline with ABM services in India. Identify target accounts, engage decision-makers, and launch personalized campaigns that drive growth.";
 const PATH = "/services/account-based-marketing";
+
+const INTRO = [
+  "Account-based marketing flips traditional demand generation on its head. Instead of casting a wide net and hoping the right companies respond, ABM starts with a defined list of high-value accounts and builds marketing and sales around winning those specific organisations.",
+  "For B2B businesses with long sales cycles and multiple stakeholders, this focus is what makes growth efficient. We identify the accounts worth pursuing, map the people who influence the decision inside them, and run personalized campaigns that engage the whole buying committee rather than a single contact.",
+];
+
+const CLOSING = [
+  "ABM works because it concentrates effort where revenue actually comes from. A smaller number of well-chosen accounts, engaged consistently and personally, will almost always outperform broad campaigns measured on volume alone.",
+  "We build and run that programme end to end — account selection, messaging, multi-channel engagement, and reporting — so your marketing spend translates into pipeline from the companies you most want as customers.",
+];
 
 const STATS = [
   {
@@ -43,28 +54,44 @@ const STATS = [
 const PARTNER = [
   {
     title: "Data-Driven Account Selection",
-    body: "We use research and insights to identify high-value accounts aligned with your business goals.",
+    body: "We use research and insights to identify high-value accounts aligned with your business goals, combining firmographics, market signals, and your own won-deal patterns. Choosing the right accounts is the single biggest driver of ABM success, so this stage is never rushed.",
   },
   {
     title: "Personalized Campaign Strategy",
-    body: "Customized campaigns built around your ideal buyers.",
+    body: "Customized campaigns built around your ideal buyers, with messaging shaped for each role in the buying committee. Technical evaluators, procurement, and senior leadership all receive content that speaks to their specific concerns.",
   },
   {
     title: "B2B Sales Expertise",
-    body: "We create ABM campaigns that align with complex B2B buying journeys.",
+    body: "We create ABM campaigns that align with complex B2B buying journeys, where several stakeholders assess a purchase over months rather than days. Sequencing and timing are planned around how your buyers genuinely make decisions.",
   },
   {
     title: "End-to-End ABM Execution",
-    body: "Complete ABM execution from targeting to results.",
+    body: "Complete ABM execution from targeting to results — account selection, contact mapping, content, outreach, and follow-up are all handled by our team. You get a running programme, not a strategy deck.",
   },
   {
     title: "Transparent Reporting",
-    body: "Measure campaign impact with actionable insights.",
+    body: "Measure campaign impact with actionable insights covering account engagement, meetings created, and pipeline influenced. Reporting is tied to commercial outcomes rather than surface-level activity metrics.",
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "How is ABM different from standard lead generation?",
+    a: "Lead generation works from a broad audience down to interested individuals. ABM starts with a defined list of high-value companies and engages every relevant stakeholder inside them, so the whole buying committee is being influenced at once.",
+  },
+  {
+    q: "How many accounts should we target?",
+    a: "It depends on deal size and sales capacity. Programmes typically run from a focused list of twenty to fifty strategic accounts up to several hundred for a broader, lighter-touch approach.",
+  },
+  {
+    q: "How long does an ABM programme take to show results?",
+    a: "Early engagement signals usually appear within the first couple of months, while pipeline and closed revenue follow your normal sales cycle. ABM is designed for sustained impact rather than instant volume.",
+  },
+  {
+    q: "Do you work alongside our existing sales team?",
+    a: "Yes. ABM is most effective when marketing and sales operate from the same account list, so we align messaging, share engagement data, and hand over opportunities in the way your team prefers.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
@@ -139,6 +166,8 @@ function AccountBasedMarketingPage() {
 
         <TrustStrip />
 
+        <ServiceProse paragraphs={INTRO} />
+
         <ServiceStatsStrip
           title="Account-Based Marketing Results That Drive B2B Growth"
           items={STATS}
@@ -162,6 +191,8 @@ function AccountBasedMarketingPage() {
 
 
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"
