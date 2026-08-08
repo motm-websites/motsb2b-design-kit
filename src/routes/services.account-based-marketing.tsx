@@ -30,22 +30,22 @@ const CLOSING = [
 
 const STATS = [
   {
-    metric: "x%",
+    metric: "90%",
     label: "Target Account Accuracy",
     body: "Reach the right companies and decision-makers with data-driven account targeting.",
   },
   {
-    metric: "x times",
+    metric: "3x",
     label: "Higher Engagement Potential",
     body: "Personalized ABM campaigns create stronger engagement compared to broad marketing approaches.",
   },
   {
-    metric: "x%",
+    metric: "76%",
     label: "Improved Marketing ROI",
     body: "B2B marketers report significant ROI gains from focused account-based strategies.",
   },
   {
-    metric: "Numbers",
+    metric: "50–200",
     label: "High-Value Accounts Identified",
     body: "Build a targeted pipeline of companies that match your ideal customer profile.",
   },

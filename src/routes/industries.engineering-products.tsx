@@ -62,8 +62,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What kinds of engineering product companies do you work with?",
+    a: "Component manufacturers, assembly and sub-assembly suppliers, industrial equipment makers, and specialised engineering product firms selling into OEMs and large plants.",
+  },
+  {
+    q: "How do you qualify OEM opportunities?",
+    a: "We confirm application fit, approximate volumes, current supplier situation, and the evaluation stage before a meeting is booked, so your team is not spending time on enquiries that cannot convert.",
+  },
+  {
+    q: "Do you support vendor registration and approval processes?",
+    a: "Yes. Many engineering sales cycles start with vendor registration, so we identify the right procurement contacts and help open that process alongside the technical conversation.",
+  },
+  {
+    q: "How quickly can a campaign start producing meetings?",
+    a: "Research and list building typically take two to three weeks, with the first qualified meetings usually landing in weeks four to six depending on the account set.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

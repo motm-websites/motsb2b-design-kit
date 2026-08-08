@@ -74,8 +74,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which SaaS buyer profiles do you target?",
+    a: "Functional heads who own the problem, IT and security stakeholders who approve the tooling, and finance or procurement contacts who sign off — mapped per account before outreach begins.",
+  },
+  {
+    q: "Can you generate demand for enterprise as well as mid-market?",
+    a: "Yes. Enterprise motions need multi-threaded ABM-style engagement, while mid-market moves faster on a single champion, so we set cadence and messaging to match the deal size.",
+  },
+  {
+    q: "Do you book demos or discovery calls?",
+    a: "Both, depending on your funnel. We agree the qualification criteria up front so every booked call matches the stage your team wants to enter the conversation at.",
+  },
+  {
+    q: "How do you handle crowded categories?",
+    a: "We anchor messaging on a specific, provable point of differentiation and target segments where that difference genuinely matters, rather than competing on feature lists.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

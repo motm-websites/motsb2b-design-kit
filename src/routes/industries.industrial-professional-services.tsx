@@ -81,8 +81,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What kinds of industrial services do you generate leads for?",
+    a: "Engineering consultancy, testing and inspection, calibration, industrial maintenance, safety and compliance, automation integration, and similar technical service businesses.",
+  },
+  {
+    q: "How do you find companies with an active requirement?",
+    a: "We combine ICP research with signals such as expansion announcements, new plant approvals, compliance deadlines, and hiring patterns to prioritise accounts most likely to have live needs.",
+  },
+  {
+    q: "Do you handle annual contract and retainer opportunities?",
+    a: "Yes. Recurring contracts such as AMC and audit cycles have predictable renewal windows, and we time outreach against those windows rather than contacting accounts at random.",
+  },
+  {
+    q: "How is a lead qualified for a services business?",
+    a: "We confirm the requirement, site or scope, approximate budget range, decision-maker involvement, and timeline before your team is asked to invest time in a meeting.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
