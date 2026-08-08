@@ -130,6 +130,7 @@ function B2bTechnologySaasPage() {
         <IndustryHero
           eyebrow="B2B Technology & SaaS"
           h1="B2B Growth Solutions for Technology and SaaS Companies"
+          h1Accent="Technology and SaaS"
           h2="Fill Your Pipeline With Qualified Demos and High-Fit Accounts"
           body="We help B2B technology and SaaS companies reach the right buyers, book qualified demos, and build a predictable pipeline—combining targeted outreach, ABM, and appointment setting built for fast-moving software sales."
           ctaLabel="Book More Qualified Demos"

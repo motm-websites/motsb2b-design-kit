@@ -134,6 +134,7 @@ function PackagingEquipmentPage() {
         <IndustryHero
           eyebrow="Packaging Equipment"
           h1="B2B Lead Generation Agency for Packaging Equipment Companies"
+          h1Accent="Packaging Equipment"
           h2="Reach FMCG, Pharma and Industrial Buyers to Grow Your Pipeline"
           body="Packaging equipment manufacturers sell into diverse, demanding industries—FMCG, pharmaceuticals, food processing, and more—each with its own buyers and requirements. We help you reach these decision-makers, generate qualified leads, and build a predictable pipeline through targeted outreach and account-based strategies."
           ctaLabel="Get More Packaging Opportunities"

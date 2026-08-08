@@ -123,6 +123,7 @@ function AccountBasedMarketingPage() {
         <ServiceHero
           eyebrow="Account-Based Marketing · India"
           h1="Top Account Based Marketing Services in India"
+          h1Accent="Account Based Marketing"
           h2="Personalized ABM Strategies Built for B2B Growth."
           body="We help B2B businesses identify, engage, and convert high-value accounts through data-driven account-based marketing strategies."
           ctaLabel="Build Your Account Strategy"

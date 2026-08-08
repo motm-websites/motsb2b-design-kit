@@ -118,6 +118,7 @@ function EngineeringProductsPage() {
         <IndustryHero
           eyebrow="Engineering Products"
           h1="B2B Growth Solutions for Engineering Products Companies"
+          h1Accent="Engineering Products"
           h2="Drive Qualified B2B Leads & Accelerate Sales for Your Engineering Products Business"
           body="Engineering products companies need a steady pipeline of qualified B2B buyers to grow. Our solutions help manufacturers and suppliers generate qualified leads, engage target accounts, and accelerate sales through lead generation, ABM, appointment setting, and sales outsourcing."
           ctaLabel="Find New Business Opportunities"

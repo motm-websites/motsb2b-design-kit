@@ -141,6 +141,7 @@ function DigitalVisibilityPage() {
         <ServiceHero
           eyebrow="Digital Visibility & Authority · India"
           h1="Digital Visibility & Authority Support in India"
+          h1Accent="Digital Visibility & Authority"
           h2="Become the B2B Brand Buyers Trust and Find First"
           body="Buyers research long before they reach out. We strengthen your digital presence through SEO, content, and thought leadership—so your brand shows up, builds trust, and attracts qualified inbound demand from the accounts that matter."
           ctaLabel="Grow My Authority"
