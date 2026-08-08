@@ -9,6 +9,7 @@ import {
   ServiceFaqs,
   ServiceFinalCta,
   ServiceHero,
+  ServiceProse,
   ServiceStatsStrip,
 } from "@/components/service/sections";
 
@@ -16,6 +17,16 @@ const TITLE = "Market Research & Account Mapping Services in India | MOTSB2B";
 const DESCRIPTION =
   "Data-driven B2B market research and account mapping in India to identify high-value accounts, decision-makers, and growth opportunities.";
 const PATH = "/services/market-research-account-mapping";
+
+const INTRO = [
+  "Market research and account mapping answer the two questions that decide whether a B2B sales effort succeeds: which companies are genuinely worth pursuing, and who inside them influences the decision. Without that clarity, even a well-run outreach programme spends most of its energy on accounts that were never going to buy.",
+  "We do that groundwork for you. Our team studies your market, sizes the opportunity, builds a prioritized account list, and maps the roles and reporting lines inside each target organisation — delivered in a format your sales team can act on immediately rather than a report that sits unread.",
+];
+
+const CLOSING = [
+  "Good research compounds. Every campaign that follows is sharper because the targeting, messaging, and sequencing are grounded in evidence about real buyers rather than assumptions about them.",
+  "That is why we treat market intelligence as the foundation of pipeline rather than a side project — it is what allows your team to focus limited selling time on the accounts most likely to convert.",
+];
 
 const STATS = [
   {
@@ -64,24 +75,46 @@ const COVERAGE = [
 ];
 
 const PARTNER = [
-  { title: "Data-Driven Approach", body: "Decisions grounded in research, not assumptions." },
+  {
+    title: "Data-Driven Approach",
+    body: "Decisions grounded in research, not assumptions. Every recommendation we make is traceable to a source, a signal, or an observed pattern in your market.",
+  },
   {
     title: "Verified Intelligence",
-    body: "Manually validated account and contact data you can trust.",
+    body: "Manually validated account and contact data you can trust. Records are checked by researchers rather than pulled straight from a database, so your team is not working from stale information.",
   },
   {
     title: "Sales-Ready Output",
-    body: "Research delivered in a format your team can act on immediately.",
+    body: "Research delivered in a format your team can act on immediately — prioritized accounts, named decision-makers, and the context needed to open a relevant conversation.",
   },
-  { title: "Deep B2B Focus", body: "Built for complex, multi-stakeholder B2B buying." },
+  {
+    title: "Deep B2B Focus",
+    body: "Built for complex, multi-stakeholder B2B buying, where procurement, technical evaluators, and senior leadership all shape the outcome. We map that full picture, not just a single contact.",
+  },
   {
     title: "Transparent Reporting",
-    body: "Clear documentation of methodology and findings.",
+    body: "Clear documentation of methodology and findings, so you can see how conclusions were reached and reuse the research long after the project ends.",
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What do we actually receive at the end of a project?",
+    a: "You receive a prioritized target account list, mapped decision-makers with verified contact details, competitor and market context, and the messaging angles that research suggests will resonate.",
+  },
+  {
+    q: "Where does your data come from?",
+    a: "We combine trusted B2B data sources with manual research across company websites, filings, industry directories, and professional networks, then validate every contact before delivery.",
+  },
+  {
+    q: "How long does a research and mapping project take?",
+    a: "Most projects run between two and four weeks depending on the number of accounts and the depth of mapping required inside each organisation.",
+  },
+  {
+    q: "Can this feed directly into an outreach campaign?",
+    a: "Yes. The output is built to plug straight into lead generation, appointment setting, or ABM campaigns, whether we run them or your own team does.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
@@ -152,6 +185,8 @@ function MarketResearchPage() {
 
         <TrustStrip />
 
+        <ServiceProse paragraphs={INTRO} />
+
         <ServiceStatsStrip
           title="Research-Led Targeting That Drives B2B Growth"
           items={STATS}
@@ -172,6 +207,8 @@ function MarketResearchPage() {
         />
 
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"
