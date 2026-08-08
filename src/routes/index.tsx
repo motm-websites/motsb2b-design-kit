@@ -225,9 +225,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://glass-foundation.lovable.app/" },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: "https://glass-foundation.lovable.app/" }],
     scripts: [

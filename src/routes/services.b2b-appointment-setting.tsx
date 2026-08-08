@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -130,9 +131,9 @@ export const Route = createFileRoute("/services/b2b-appointment-setting")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -187,6 +188,8 @@ function AppointmentSettingPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/b2b-appointment-setting" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

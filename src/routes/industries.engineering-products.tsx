@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { IndustryDepth } from "@/components/industry/depth";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   IndustryCardGrid,
@@ -111,9 +113,9 @@ export const Route = createFileRoute("/industries/engineering-products")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -177,7 +179,11 @@ function EngineeringProductsPage() {
           imageAlt="Reviewing engineering products campaign results with a client team — Engineering Products — MOTSB2B"
         />
 
+        <IndustryDepth current="/industries/engineering-products" />
+
         <IndustryFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <RelatedLinks current="/industries/engineering-products" />
 
         <IndustryFinalCta
           heading="Discuss Your Growth Opportunities With Our Experts"
