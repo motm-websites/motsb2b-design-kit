@@ -15,7 +15,7 @@ const TITLE =
   "B2B Lead Generation for B2B Technology and SaaS Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for technology and SaaS companies in India. Reach the right buyers, book demos, and build a predictable sales pipeline.";
-const PATH = "/industries/b2b-technology-saas";
+const PATH = "https://glass-foundation.lovable.app/industries/b2b-technology-saas";
 
 const COMPARISON = [
   {
@@ -101,7 +101,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

@@ -12,13 +12,13 @@ const TITLE = "B2B Case Studies | Proven Growth Results — MOTSB2B";
 const DESCRIPTION =
   "Explore MOTSB2B case studies showing real B2B pipelines and revenue outcomes across manufacturing, engineering, energy, and technology companies.";
 
-const PATH = "/case-studies";
+const PATH = "https://glass-foundation.lovable.app/case-studies";
 
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description: DESCRIPTION,
 };
 

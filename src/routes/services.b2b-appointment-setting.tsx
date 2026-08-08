@@ -15,7 +15,7 @@ import {
 const TITLE = "B2B Appointment Setting Services in India | Book Qualified Sales Meetings";
 const DESCRIPTION =
   "Generate qualified meetings with B2B appointment setting services in India. We connect with decision-makers, qualify prospects, and grow your sales pipeline.";
-const PATH = "/services/b2b-appointment-setting";
+const PATH = "https://glass-foundation.lovable.app/services/b2b-appointment-setting";
 
 const INTRO = [
   "B2B appointment setting is the work of turning a target account list into confirmed conversations with people who can actually buy. For most B2B companies in India the bottleneck is not interest in the market — it is the time and discipline required to research accounts, reach the right person, and follow up consistently until a meeting is agreed.",
@@ -107,7 +107,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 

@@ -18,7 +18,7 @@ import {
 const TITLE = "Sales Outsourcing Services in India | MOTSB2B";
 const DESCRIPTION =
   "Scale your sales with outsourced B2B sales professionals in India who manage prospecting, qualification, follow-ups, and pipeline growth.";
-const PATH = "/services/sales-outsourcing";
+const PATH = "https://glass-foundation.lovable.app/services/sales-outsourcing";
 
 const INTRO = [
   "Sales outsourcing gives you a working B2B sales function without the months of recruiting, training, and management that building one internally demands. You get experienced professionals, a defined process, and the tooling to run it — operating under your brand and reporting into your team.",
@@ -118,7 +118,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

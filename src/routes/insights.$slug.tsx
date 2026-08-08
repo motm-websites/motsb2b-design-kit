@@ -15,7 +15,7 @@ export const Route = createFileRoute("/insights/$slug")({
     return { post };
   },
   head: ({ params, loaderData }) => {
-    const path = `/insights/${params.slug}`;
+    const path = `https://glass-foundation.lovable.app/insights/${params.slug}`;
     if (!loaderData) {
       return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }] };
     }

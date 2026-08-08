@@ -14,7 +14,7 @@ import {
 const TITLE = "B2B Lead Generation for Engineering Products Companies | MOTSB2B";
 const DESCRIPTION =
   "Accelerate sales for your engineering products business with B2B lead generation, appointment setting, ABM, sales outsourcing, and market research services across India.";
-const PATH = "/industries/engineering-products";
+const PATH = "https://glass-foundation.lovable.app/industries/engineering-products";
 
 const SOLUTIONS = [
   {
@@ -89,7 +89,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

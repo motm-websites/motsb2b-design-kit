@@ -14,7 +14,7 @@ const TITLE =
   "B2B Lead Generation Services for Manufacturing and Industrial Machinery Companies | Motsb2b";
 const DESCRIPTION =
   "Generate qualified B2B leads for manufacturing and industrial machinery companies by connecting with key decision-makers, identifying high-value prospects, and building a stronger sales pipeline to drive business growth";
-const PATH = "/industries/manufacturing-industrial-machinery";
+const PATH = "https://glass-foundation.lovable.app/industries/manufacturing-industrial-machinery";
 
 const CHALLENGES = [
   {
@@ -108,7 +108,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

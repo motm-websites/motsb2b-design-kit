@@ -176,7 +176,7 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description:
     "B2B lead generation, appointment setting and sales execution for industrial and technology companies across India.",
   areaServed: "IN",
@@ -224,12 +224,12 @@ export const Route = createFileRoute("/")({
           "Targeted B2B lead generation, appointment setting and sales execution for industrial and technology companies across India.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://glass-foundation.lovable.app/" },
       { property: "og:image", content: "/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "/og-default.png" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://glass-foundation.lovable.app/" }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(ORGANIZATION_SCHEMA) },
       { type: "application/ld+json", children: JSON.stringify(FAQ_SCHEMA) },

@@ -14,7 +14,7 @@ import {
 const TITLE = "B2B Lead Generation for Energy and Renewables Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for energy and renewables companies in India. Reach project developers, EPCs, and decision-makers driving the energy transition.";
-const PATH = "/industries/energy-renewables";
+const PATH = "https://glass-foundation.lovable.app/industries/energy-renewables";
 
 const HOW_WE_HELP = [
   {
@@ -81,7 +81,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

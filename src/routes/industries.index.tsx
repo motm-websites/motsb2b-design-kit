@@ -10,7 +10,7 @@ import { ServiceFinalCta } from "@/components/service/sections";
 const TITLE = "B2B Lead Generation by Industry in India | MOTSB2B";
 const DESCRIPTION =
   "MOTSB2B delivers B2B lead generation and sales execution across manufacturing, engineering, energy, electronics, technology, packaging, and more.";
-const PATH = "/industries";
+const PATH = "https://glass-foundation.lovable.app/industries";
 
 const INDUSTRIES = [
   {
@@ -64,7 +64,7 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description: DESCRIPTION,
 };
 

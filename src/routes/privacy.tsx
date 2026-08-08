@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/layout/legal-page";
 const TITLE = "Privacy Policy | MOTSB2B";
 const DESCRIPTION =
   "Read the MOTSB2B Privacy Policy explaining how we collect, use, and protect personal data across our website and services.";
-const PATH = "/privacy";
+const PATH = "https://glass-foundation.lovable.app/privacy";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({

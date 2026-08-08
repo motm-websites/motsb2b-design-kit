@@ -11,13 +11,13 @@ import { ServiceFinalCta } from "@/components/service/sections";
 const TITLE = "Careers at MOTSB2B | B2B Sales & Growth Jobs in India";
 const DESCRIPTION =
   "Explore careers at MOTSB2B. Build your career in B2B sales, lead generation, and growth with a team that runs pipeline programmes across India.";
-const PATH = "/careers";
+const PATH = "https://glass-foundation.lovable.app/careers";
 
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description: DESCRIPTION,
 };
 

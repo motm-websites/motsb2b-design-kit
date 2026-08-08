@@ -16,7 +16,7 @@ import {
 const TITLE = "Account-Based Marketing Services in India | MotSB2B";
 const DESCRIPTION =
   "Grow your B2B pipeline with ABM services in India. Identify target accounts, engage decision-makers, and launch personalized campaigns that drive growth.";
-const PATH = "/services/account-based-marketing";
+const PATH = "https://glass-foundation.lovable.app/services/account-based-marketing";
 
 const INTRO = [
   "Account-based marketing flips traditional demand generation on its head. Instead of casting a wide net and hoping the right companies respond, ABM starts with a defined list of high-value accounts and builds marketing and sales around winning those specific organisations.",
@@ -104,7 +104,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 

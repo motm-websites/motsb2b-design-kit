@@ -19,7 +19,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 const TITLE = "B2B Lead Generation Services | India | MOTSB2B";
 const DESCRIPTION =
   "Get more qualified B2B leads through targeted outreach, verified prospect data, and personalized campaigns designed to grow your pipeline.";
-const PATH = "/services/b2b-lead-generation";
+const PATH = "https://glass-foundation.lovable.app/services/b2b-lead-generation";
 
 const CHIPS = [
   "ICP definition",
@@ -123,7 +123,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 

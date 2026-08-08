@@ -15,7 +15,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
     return { study };
   },
   head: ({ params, loaderData }) => {
-    const path = `/case-studies/${params.slug}`;
+    const path = `https://glass-foundation.lovable.app/case-studies/${params.slug}`;
     if (!loaderData) {
       return {
         meta: [{ title: "Case study unavailable — MOTSB2B" }, { name: "robots", content: "noindex" }],

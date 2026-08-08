@@ -21,7 +21,7 @@ import { ServiceFinalCta } from "@/components/service/sections";
 const TITLE = "About MOTSB2B | Your B2B Growth Partner in India";
 const DESCRIPTION =
   "Learn about MOTSB2B, a B2B growth partner in India delivering lead generation, appointment setting, and sales execution for industrial and technology companies.";
-const PATH = "/about";
+const PATH = "https://glass-foundation.lovable.app/about";
 
 const WORKING_MODEL = [
   { Icon: Users, label: "Align with your internal team" },
@@ -47,7 +47,7 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description: DESCRIPTION,
 };
 

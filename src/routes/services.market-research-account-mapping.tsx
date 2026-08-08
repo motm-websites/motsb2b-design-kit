@@ -16,7 +16,7 @@ import {
 const TITLE = "Market Research & Account Mapping Services in India | MOTSB2B";
 const DESCRIPTION =
   "Data-driven B2B market research and account mapping in India to identify high-value accounts, decision-makers, and growth opportunities.";
-const PATH = "/services/market-research-account-mapping";
+const PATH = "https://glass-foundation.lovable.app/services/market-research-account-mapping";
 
 const INTRO = [
   "Market research and account mapping answer the two questions that decide whether a B2B sales effort succeeds: which companies are genuinely worth pursuing, and who inside them influences the decision. Without that clarity, even a well-run outreach programme spends most of its energy on accounts that were never going to buy.",
@@ -124,7 +124,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

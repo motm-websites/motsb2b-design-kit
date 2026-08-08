@@ -15,7 +15,7 @@ const TITLE =
   "B2B Lead Generation for Precision Manufacturing and Engineering Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for precision manufacturing and engineering firms in India. Reach technical decision-makers and build a predictable sales pipeline.";
-const PATH = "/industries/precision-manufacturing-engineering";
+const PATH = "https://glass-foundation.lovable.app/industries/precision-manufacturing-engineering";
 
 const HOW_WE_HELP = [
   {
@@ -82,7 +82,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

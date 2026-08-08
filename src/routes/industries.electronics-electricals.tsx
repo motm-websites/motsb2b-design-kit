@@ -16,7 +16,7 @@ const TITLE =
   "B2B Lead Generation for Electronics and Electricals Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for electronics and electricals companies in India. Reach OEMs, procurement teams, and technical buyers to grow your pipeline.";
-const PATH = "/industries/electronics-electricals";
+const PATH = "https://glass-foundation.lovable.app/industries/electronics-electricals";
 
 const ROLES = [
   {
@@ -106,7 +106,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {

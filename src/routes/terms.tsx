@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/layout/legal-page";
 const TITLE = "Terms of Service | MOTSB2B";
 const DESCRIPTION =
   "Read the MOTSB2B Terms of Service covering the use of our website and B2B lead generation and sales execution services.";
-const PATH = "/terms";
+const PATH = "https://glass-foundation.lovable.app/terms";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
