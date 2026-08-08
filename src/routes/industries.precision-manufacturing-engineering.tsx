@@ -55,8 +55,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which buyers matter in precision manufacturing?",
+    a: "Sourcing and supplier development managers, quality heads, design engineers, and programme managers at OEMs and tier-one suppliers who control part allocation.",
+  },
+  {
+    q: "How do you communicate tolerance and quality capability?",
+    a: "We build outreach around the proof points buyers care about — tolerance bands, inspection capability, certifications, and validated part histories — rather than generic capability claims.",
+  },
+  {
+    q: "Do you target specific end markets?",
+    a: "Yes. We segment by end market such as automotive, aerospace, medical, and industrial automation, because qualification standards and buying processes differ sharply between them.",
+  },
+  {
+    q: "Can you help enter export markets?",
+    a: "We can extend research and outreach to overseas OEMs and their India sourcing offices, prioritising markets where your certifications and lead times are competitive.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

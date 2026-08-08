@@ -81,8 +81,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which roles do you reach inside manufacturing companies?",
+    a: "Plant heads, production and maintenance managers, purchase and procurement leads, and technical directors — the combination that typically decides on capital equipment and industrial machinery.",
+  },
+  {
+    q: "Do you understand technical machinery specifications?",
+    a: "We work with your engineering team to translate specifications into buyer-relevant outcomes such as uptime, throughput, and cost per unit, so outreach is accurate without being unreadable.",
+  },
+  {
+    q: "Can you generate demand for both new machines and spares or AMC?",
+    a: "Yes. Capital equipment and aftermarket demand need different messaging and cycles, so we run them as distinct tracks with their own targeting and qualification criteria.",
+  },
+  {
+    q: "Which manufacturing clusters do you cover?",
+    a: "We run campaigns across Pune, Chennai, Ahmedabad, the NCR belt, Coimbatore, and other major industrial clusters, and can prioritise regions where your service network is strongest.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

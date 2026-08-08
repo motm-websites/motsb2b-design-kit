@@ -74,8 +74,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which industries do you target for flow-control products?",
+    a: "Chemicals and petrochemicals, water and wastewater, pharmaceuticals, food processing, power, and general process plants where pumps, valves, and compressors are core to operations.",
+  },
+  {
+    q: "Do you reach both project and aftermarket buyers?",
+    a: "Yes. We run separate tracks for new project specification, where consultants and EPCs matter, and for replacement, spares, and service demand, where plant maintenance teams decide.",
+  },
+  {
+    q: "How do you handle consultant and EPC specification?",
+    a: "We identify the consultants and EPC engineering teams who write specifications for your target projects and engage them early, so your products are considered before the tender is issued.",
+  },
+  {
+    q: "What information do you need to start?",
+    a: "Your product range and duty parameters, target industries and regions, typical order values, and examples of installations you would like to replicate.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

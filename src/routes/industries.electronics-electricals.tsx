@@ -79,8 +79,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which electronics and electrical buyers do you engage?",
+    a: "Design and hardware engineers, sourcing managers, panel builders, EPC contractors, and distribution partners, depending on whether you sell components, systems, or equipment.",
+  },
+  {
+    q: "Can you support both component and system sales?",
+    a: "Yes. Component sales usually need design-in engagement with engineering teams, while system and equipment sales need procurement and project stakeholders — we target each accordingly.",
+  },
+  {
+    q: "Do you work with distribution and channel development?",
+    a: "We can identify and approach potential distributors, system integrators, and channel partners alongside direct end-user demand generation.",
+  },
+  {
+    q: "How do you deal with price-sensitive buyers?",
+    a: "We qualify on fit rather than price alone, surfacing requirements such as certification, reliability, lead time, and support so the conversation is not reduced to a rate comparison.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

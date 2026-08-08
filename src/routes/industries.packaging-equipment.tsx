@@ -78,8 +78,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which buyers do you reach in packaging?",
+    a: "Plant and packaging line managers, production heads, procurement leads, and technical directors at FMCG, pharmaceutical, food and beverage, and contract packing companies.",
+  },
+  {
+    q: "Do you support line upgrades as well as new installations?",
+    a: "Yes. Upgrade and retrofit demand is triggered by capacity, compliance, or SKU changes, and we target those signals separately from greenfield line purchases.",
+  },
+  {
+    q: "How do you qualify a packaging equipment enquiry?",
+    a: "We confirm product type, required speed and format, existing line setup, budget indication, and installation timeline before the meeting is handed to your team.",
+  },
+  {
+    q: "Can you cover consumables and service contracts too?",
+    a: "We can run a parallel track for consumables, spares, and service agreements, which often produces faster revenue while capital purchases progress.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",

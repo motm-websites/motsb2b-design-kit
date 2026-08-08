@@ -54,8 +54,24 @@ const OUTCOMES = [
   },
 ];
 
-/** [REPLACE — FAQ items]. JSON-LD below is wired to whatever items exist here. */
-const FAQS: { q: string; a: string }[] = [];
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Which energy and renewables buyers do you target?",
+    a: "We reach EPC contractors, IPPs, utilities, O&M providers, and industrial energy users, engaging project heads, procurement, and technical evaluators inside each organisation.",
+  },
+  {
+    q: "How do you handle long project cycles?",
+    a: "Energy procurement often runs over several quarters, so we nurture accounts across the cycle with staged, relevant follow-up rather than a single outreach burst, and flag accounts as they move toward tender stage.",
+  },
+  {
+    q: "Can you support both solar and conventional energy portfolios?",
+    a: "Yes. We build separate targeting and messaging tracks for solar, wind, storage, and conventional power so each conversation reflects the buyer's actual technology and compliance context.",
+  },
+  {
+    q: "What does a qualified energy lead look like?",
+    a: "A named decision-maker at a company that matches your project size, geography, and technology fit, with a confirmed requirement or evaluation timeline agreed with your sales team before the meeting is booked.",
+  },
+];
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
