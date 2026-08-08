@@ -106,59 +106,10 @@ function ContactPage() {
         <Section innerClassName="grid items-start gap-6 lg:grid-cols-[1.15fr_1fr]">
           <Rise>
             <GlassCard hover={false} className="flex flex-col gap-6 p-8 md:p-10">
-              <form
-                className="flex flex-col gap-5"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="fullName">Full Name</Label>
-                    <Input id="fullName" name="fullName" autoComplete="name" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="workEmail">Work Email</Label>
-                    <Input id="workEmail" name="workEmail" type="email" autoComplete="email" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" name="phone" type="tel" autoComplete="tel" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="company">Company</Label>
-                    <Input id="company" name="company" autoComplete="organization" />
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="website">Website (optional)</Label>
-                    <Input id="website" name="website" autoComplete="url" />
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="service">Service Interested In</Label>
-                    <Select>
-                      <SelectTrigger id="service">
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {SERVICES.map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea id="message" name="message" rows={5} />
-                  </div>
-                </div>
-
-
-                <Button variant="primary" size="pill" type="submit" className="self-start">
-                  Book a Growth Consultation
-                </Button>
-              </form>
+              <ContactForm />
             </GlassCard>
           </Rise>
+
 
           <Rise>
             <GlassCard hover={false} className="flex flex-col gap-5 p-8 md:p-10">
