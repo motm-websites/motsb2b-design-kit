@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
-import { Placeholder } from "@/components/ui/placeholder";
 import { ServiceFinalCta } from "@/components/service/sections";
 
 const TITLE = "Careers at MOTSB2B | B2B Sales & Growth Jobs in India";
