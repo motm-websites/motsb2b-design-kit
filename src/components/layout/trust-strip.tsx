@@ -3,7 +3,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 const STATS = [
   { value: "15+", label: "B2B & industrial specialists" },
   { value: "100+", label: "Decision-makers reached monthly" },
-  { value: "140+", label: "Industries served" },
+  { value: "140+", label: "Businesses Supported" },
   { value: "Multi-channel", label: "Email · LinkedIn · Calls" },
 ];
 
