@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -9,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { sendContactEmail } from "@/lib/contact.functions";
 import {
   Select,
   SelectContent,
@@ -16,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
 
 const TITLE = "Contact MOTSB2B | B2B Lead Generation & Sales Execution in India";
 const DESCRIPTION =
@@ -102,59 +106,10 @@ function ContactPage() {
         <Section innerClassName="grid items-start gap-6 lg:grid-cols-[1.15fr_1fr]">
           <Rise>
             <GlassCard hover={false} className="flex flex-col gap-6 p-8 md:p-10">
-              <form
-                className="flex flex-col gap-5"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="fullName">Full Name</Label>
-                    <Input id="fullName" name="fullName" autoComplete="name" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="workEmail">Work Email</Label>
-                    <Input id="workEmail" name="workEmail" type="email" autoComplete="email" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" name="phone" type="tel" autoComplete="tel" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="company">Company</Label>
-                    <Input id="company" name="company" autoComplete="organization" />
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="website">Website (optional)</Label>
-                    <Input id="website" name="website" autoComplete="url" />
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="service">Service Interested In</Label>
-                    <Select>
-                      <SelectTrigger id="service">
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {SERVICES.map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="flex flex-col gap-2 sm:col-span-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea id="message" name="message" rows={5} />
-                  </div>
-                </div>
-
-
-                <Button variant="primary" size="pill" type="submit" className="self-start">
-                  Book a Growth Consultation
-                </Button>
-              </form>
+              <ContactForm />
             </GlassCard>
           </Rise>
+
 
           <Rise>
             <GlassCard hover={false} className="flex flex-col gap-5 p-8 md:p-10">
@@ -232,3 +187,130 @@ function ContactPage() {
     </div>
   );
 }
+
+function ContactForm() {
+  const send = useServerFn(sendContactEmail);
+  const [service, setService] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setStatus("sending");
+    setError("");
+    try {
+      await send({
+        data: {
+          fullName: String(fd.get("fullName") ?? ""),
+          workEmail: String(fd.get("workEmail") ?? ""),
+          phone: String(fd.get("phone") ?? ""),
+          company: String(fd.get("company") ?? ""),
+          website: String(fd.get("website") ?? ""),
+          service,
+          message: String(fd.get("message") ?? ""),
+        },
+      });
+      setStatus("sent");
+      form.reset();
+      setService("");
+    } catch (err) {
+      setStatus("error");
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong. Please email hello@motm.tech.",
+      );
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="flex flex-col gap-3">
+        <h3>Thank you — your message is on its way.</h3>
+        <p className="text-[1.0625rem] text-text-body">
+          Our team will get back to you shortly to schedule your growth consultation.
+        </p>
+        <Button
+          variant="glass"
+          size="pill"
+          className="self-start"
+          onClick={() => setStatus("idle")}
+        >
+          Send another message
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="flex flex-col gap-5" onSubmit={onSubmit}>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="fullName">Full Name</Label>
+          <Input id="fullName" name="fullName" autoComplete="name" required maxLength={100} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="workEmail">Work Email</Label>
+          <Input
+            id="workEmail"
+            name="workEmail"
+            type="email"
+            autoComplete="email"
+            required
+            maxLength={255}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="phone">Phone</Label>
+          <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="company">Company</Label>
+          <Input id="company" name="company" autoComplete="organization" maxLength={150} />
+        </div>
+        <div className="flex flex-col gap-2 sm:col-span-2">
+          <Label htmlFor="website">Website (optional)</Label>
+          <Input id="website" name="website" autoComplete="url" maxLength={255} />
+        </div>
+        <div className="flex flex-col gap-2 sm:col-span-2">
+          <Label htmlFor="service">Service Interested In</Label>
+          <Select value={service} onValueChange={setService}>
+            <SelectTrigger id="service">
+              <SelectValue placeholder="Select a service" />
+            </SelectTrigger>
+            <SelectContent>
+              {SERVICES.map((s) => (
+                <SelectItem key={s} value={s}>
+                  {s}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-2 sm:col-span-2">
+          <Label htmlFor="message">Message</Label>
+          <Textarea id="message" name="message" rows={5} required maxLength={4000} />
+        </div>
+      </div>
+
+      {status === "error" ? (
+        <p role="alert" className="text-sm font-medium text-[var(--accent)]">
+          {error}
+        </p>
+      ) : null}
+
+      <Button
+        variant="primary"
+        size="pill"
+        type="submit"
+        className="self-start"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Sending…" : "Book a Growth Consultation"}
+      </Button>
+    </form>
+  );
+}
+

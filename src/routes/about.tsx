@@ -1,4 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Users,
+  Target,
+  Repeat,
+  MessageSquare,
+  ShieldCheck,
+  Database,
+  CheckCircle2,
+} from "lucide-react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
@@ -12,6 +22,19 @@ const TITLE = "About MOTSB2B | Your B2B Growth Partner in India";
 const DESCRIPTION =
   "Learn about MOTSB2B, a B2B growth partner in India delivering lead generation, appointment setting, and sales execution for industrial and technology companies.";
 const PATH = "/about";
+
+const WORKING_MODEL = [
+  { Icon: Users, label: "Align with your internal team" },
+  { Icon: Target, label: "Understand your priorities" },
+  { Icon: Repeat, label: "Execute consistently" },
+  { Icon: MessageSquare, label: "Maintain regular communication" },
+];
+
+const ENSURES = [
+  { Icon: ShieldCheck, label: "Work continues without disruption" },
+  { Icon: Database, label: "Knowledge is retained within the system" },
+  { Icon: CheckCircle2, label: "Execution remains consistent" },
+];
 
 const STATS = [
   { label: "Clients Served", value: "20+" },
@@ -109,7 +132,75 @@ function AboutPage() {
           ))}
         </Section>
 
-        {/* 3 — OUR TEAM (hidden for now) */}
+        {/* 3 — TEAM (structured team) */}
+        <Section id="team" innerClassName="flex flex-col gap-14">
+          <SectionHeading
+            eyebrow="Team"
+            title="A Team That Functions As Your Internal Growth Engine"
+            sub="Behind every execution is a structured team that understands industrial businesses, markets, and buying behavior."
+          />
+
+          <Rise className="w-full">
+            <GlassCard hover={false} className="flex w-full flex-col gap-4 p-8 md:p-10">
+              <Pill>Structured Team</Pill>
+              <h3>Not Dependent On Individuals. Built For Consistency.</h3>
+              <p className="text-[1.0625rem] leading-relaxed text-text-body">
+                Growth cannot depend on one person. It requires a structured team that can
+                understand your business, execute consistently, and manage multiple activities
+                together without gaps. A single individual cannot handle the complexity of
+                continuous execution, which is why a system-driven approach becomes critical to
+                ensure stability and continuity. With a structured team, it becomes possible to
+                maintain continuity without disruption, even when multiple activities run in
+                parallel — keeping execution consistent and aligned with your business needs.
+              </p>
+            </GlassCard>
+          </Rise>
+
+          <div className="flex flex-col gap-8">
+            <Rise>
+              <div className="flex flex-col gap-3">
+                <Pill>Working Model</Pill>
+                <h3>Working As Your Extended Team</h3>
+                <p className="max-w-3xl text-[1.0625rem] text-text-body">
+                  To overcome growth challenges, businesses need a structured, connected approach
+                  that aligns every aspect of execution.
+                </p>
+              </div>
+            </Rise>
+            <Rise className="w-full">
+              <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
+                {WORKING_MODEL.map(({ Icon, label }, i) => (
+                  <div key={label} className="flex items-center gap-3 lg:flex-1">
+                    <div className="glass-card flex w-full items-center gap-3 p-5">
+                      <Icon className="size-5 shrink-0 text-accent" />
+                      <span className="text-sm font-semibold text-text">{label}</span>
+                    </div>
+                    {i < WORKING_MODEL.length - 1 ? (
+                      <ArrowRight className="size-5 shrink-0 rotate-90 text-accent lg:rotate-0" />
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </Rise>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <Rise>
+              <Pill>What Our Team Structure Ensures</Pill>
+            </Rise>
+            <div className="grid gap-5 sm:grid-cols-3">
+              {ENSURES.map(({ Icon, label }) => (
+                <Rise key={label}>
+                  <GlassCard className="flex h-full flex-col gap-3 p-7">
+                    <Icon className="size-5 text-accent" />
+                    <span className="text-[1.05rem] font-semibold text-text">{label}</span>
+                  </GlassCard>
+                </Rise>
+              ))}
+            </div>
+          </div>
+        </Section>
+
 
 
         {/* 4 — FINAL CTA */}

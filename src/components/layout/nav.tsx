@@ -8,8 +8,47 @@ type NavLink = { label: string; href: string; children?: { label: string; href: 
 
 const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "All Services", href: "/services" },
+      { label: "B2B Lead Generation", href: "/services/b2b-lead-generation" },
+      { label: "B2B Appointment Setting", href: "/services/b2b-appointment-setting" },
+      { label: "Account-Based Marketing", href: "/services/account-based-marketing" },
+      { label: "Sales Outsourcing", href: "/services/sales-outsourcing" },
+      {
+        label: "Market Research & Account Mapping",
+        href: "/services/market-research-account-mapping",
+      },
+      { label: "Digital Visibility & Authority", href: "/services/digital-visibility-authority" },
+    ],
+  },
+  {
+    label: "Industries",
+    href: "/industries",
+    children: [
+      { label: "All Industries", href: "/industries" },
+      {
+        label: "Manufacturing and Industrial Machinery",
+        href: "/industries/manufacturing-industrial-machinery",
+      },
+      {
+        label: "Precision Manufacturing and Engineering",
+        href: "/industries/precision-manufacturing-engineering",
+      },
+      { label: "Pumps, Valves and Compressors", href: "/industries/pumps-valves-compressors" },
+      { label: "Energy and Renewables", href: "/industries/energy-renewables" },
+      { label: "Electronics and Electricals", href: "/industries/electronics-electricals" },
+      {
+        label: "Industrial and Professional Services",
+        href: "/industries/industrial-professional-services",
+      },
+      { label: "B2B Technology and SaaS", href: "/industries/b2b-technology-saas" },
+      { label: "Packaging Equipment", href: "/industries/packaging-equipment" },
+      { label: "Engineering Products", href: "/industries/engineering-products" },
+    ],
+  },
   {
     label: "Resources",
     href: "/case-studies",
@@ -47,17 +86,19 @@ export function Nav() {
       <nav
         className={cn(
           "mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 transition-all duration-200 md:px-8",
-          scrolled ? "py-3" : "py-4",
+          scrolled ? "py-2" : "py-3",
         )}
         aria-label="Primary"
       >
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="size-2.5 rounded-full bg-accent" />
-          <span className="text-[1rem] font-bold tracking-[-0.03em] text-[var(--text-dark)]">
-            MOTSB2B
-          </span>
+        <Link to="/" className="flex items-center">
+          <img
+            src="/motsb2b-logo.png"
+            alt="MOTSB2B logo — B2B Lead Generation — MOTSB2B"
+            width={160}
+            height={40}
+            className="h-10 w-auto"
+          />
         </Link>
-
 
         <div
           className="hidden items-center gap-0.5 lg:flex"
@@ -66,10 +107,9 @@ export function Nav() {
           {NAV_LINKS.map((l) =>
             l.children ? (
               <div key={l.label} className="relative" onMouseEnter={() => setOpen(l.label)}>
-                <button
-                  type="button"
+                <a
+                  href={l.href}
                   aria-expanded={open === l.label}
-                  onClick={() => setOpen(open === l.label ? null : l.label)}
                   className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-text-body transition-colors duration-200 hover:bg-[var(--hover-tint)] hover:text-text"
                 >
                   {l.label}
@@ -79,11 +119,10 @@ export function Nav() {
                       open === l.label && "rotate-180",
                     )}
                   />
-                </button>
+                </a>
                 {open === l.label ? (
-                  <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3">
+                  <div className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3">
                     <div className="animate-fade-in rounded-[16px] border border-[var(--border-on-light)] bg-[var(--bg-light)] p-2 shadow-[0_18px_48px_-18px_rgba(0,0,0,0.25)]">
-
                       {l.children.map((c) => (
                         <a
                           key={c.label}
@@ -127,14 +166,14 @@ export function Nav() {
             onClick={() => setMobileOpen((v) => !v)}
             className="rounded-full p-2 text-text-body transition-colors hover:bg-[var(--hover-tint)] hover:text-text lg:hidden"
           >
-            {mobileOpen ? <Menu className="size-5" /> : <Menu className="size-5" />}
+            <Menu className="size-5" />
           </button>
         </div>
       </nav>
 
       {mobileOpen ? (
-        <div className="mx-auto mt-3 w-full max-w-[1200px] lg:hidden">
-          <div className="glass-card animate-fade-in p-3">
+        <div className="mx-auto mt-3 w-full max-w-[1200px] px-6 pb-4 lg:hidden">
+          <div className="glass-card max-h-[70vh] animate-fade-in overflow-y-auto p-3">
             <div className="mb-1 flex justify-end">
               <button
                 type="button"

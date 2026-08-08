@@ -56,12 +56,17 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1200px] border-t border-[var(--border-on-light)] pt-14">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-2.5">
-              <span className="size-2.5 rounded-full bg-accent" />
-              <span className="text-[1rem] font-bold tracking-[-0.03em] text-text">
-                MOTSB2B
-              </span>
-            </div>
+            <a href="/" className="flex items-center">
+              <img
+                src="/motsb2b-logo.png"
+                alt="MOTSB2B logo — B2B Lead Generation — MOTSB2B"
+                width={160}
+                height={40}
+                loading="lazy"
+                className="h-10 w-auto"
+              />
+            </a>
+
             <p className="max-w-xs text-sm text-text-body">
               Targeted B2B lead generation and sales execution across India.
             </p>
