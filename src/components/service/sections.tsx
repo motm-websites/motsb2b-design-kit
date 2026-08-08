@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 export function ServiceHero({
   eyebrow,
   h1,
+  h1Accent,
   h2,
   body,
   ctaLabel,
@@ -28,14 +29,31 @@ export function ServiceHero({
 }: {
   eyebrow: string;
   h1: string;
+  /** Phrase inside h1 rendered in the orange accent colour. */
+  h1Accent?: string;
   h2: string;
   body: string;
   ctaLabel: string;
   ctaHref?: string;
   image: ComponentProps<typeof ImageSlot>;
 }) {
+  const idx = h1Accent ? h1.indexOf(h1Accent) : -1;
+  const heading =
+    h1Accent && idx >= 0 ? (
+      <>
+        {h1.slice(0, idx)}
+        <span className="text-accent">{h1Accent}</span>
+        {h1.slice(idx + h1Accent.length)}
+      </>
+    ) : (
+      h1
+    );
+
   return (
-    <Section className="pt-[clamp(8rem,14vw,11rem)]" innerClassName="grid items-center gap-12 lg:grid-cols-2">
+    <Section
+      className="pt-[clamp(5.5rem,8vw,7rem)]"
+      innerClassName="grid items-center gap-12 lg:grid-cols-2"
+    >
       <div className="flex flex-col items-start gap-6">
         <Rise>
           <Pill>
@@ -44,8 +62,9 @@ export function ServiceHero({
           </Pill>
         </Rise>
         <Rise>
-          <h1 className="text-balance">{h1}</h1>
+          <h1 className="text-balance text-[clamp(2.25rem,3.6vw,3.5rem)]">{heading}</h1>
         </Rise>
+
         <Rise>
           <h2 className="text-balance text-[1.35rem] font-medium text-text-body md:text-[1.6rem]">
             {h2}
