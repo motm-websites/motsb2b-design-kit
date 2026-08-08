@@ -34,7 +34,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroPipeline from "@/assets/hero-pipeline.jpg";
 
 const FAQS = [
   {
@@ -245,9 +244,12 @@ function Home() {
 
       <Nav />
 
-      <main className="pt-24">
+      <main>
         {/* 1 — HERO */}
-        <Section innerClassName="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+        <Section
+          className="pt-[6.5rem] pb-[clamp(3rem,6vw,5rem)]"
+          innerClassName="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]"
+        >
           <div className="flex flex-col items-start gap-7">
             <Rise>
               <Pill>
@@ -276,7 +278,7 @@ function Home() {
           <Rise>
             <GlassCard className="overflow-hidden p-2" hover={false}>
               <img
-                src={heroPipeline}
+                src="/hero-pipeline-dashboard.png"
                 width={1200}
                 height={912}
                 alt="Visualising a qualified sales pipeline — B2B Lead Generation — MOTSB2B"
