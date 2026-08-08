@@ -1,4 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Users,
+  Target,
+  Repeat,
+  MessageSquare,
+  ShieldCheck,
+  Database,
+  CheckCircle2,
+} from "lucide-react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Section, Rise } from "@/components/ui/section";
@@ -12,6 +22,19 @@ const TITLE = "About MOTSB2B | Your B2B Growth Partner in India";
 const DESCRIPTION =
   "Learn about MOTSB2B, a B2B growth partner in India delivering lead generation, appointment setting, and sales execution for industrial and technology companies.";
 const PATH = "/about";
+
+const WORKING_MODEL = [
+  { Icon: Users, label: "Align with your internal team" },
+  { Icon: Target, label: "Understand your priorities" },
+  { Icon: Repeat, label: "Execute consistently" },
+  { Icon: MessageSquare, label: "Maintain regular communication" },
+];
+
+const ENSURES = [
+  { Icon: ShieldCheck, label: "Work continues without disruption" },
+  { Icon: Database, label: "Knowledge is retained within the system" },
+  { Icon: CheckCircle2, label: "Execution remains consistent" },
+];
 
 const STATS = [
   { label: "Clients Served", value: "20+" },
@@ -114,7 +137,7 @@ function AboutPage() {
           <SectionHeading
             eyebrow="Team"
             title="A Team That Functions As Your Internal Growth Engine"
-            subline="Behind every execution is a structured team that understands industrial businesses, markets, and buying behavior."
+            sub="Behind every execution is a structured team that understands industrial businesses, markets, and buying behavior."
           />
 
           <Rise className="w-full">
