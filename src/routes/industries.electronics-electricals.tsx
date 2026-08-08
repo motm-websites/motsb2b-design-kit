@@ -135,6 +135,7 @@ function ElectronicsElectricalsPage() {
         <IndustryHero
           eyebrow="Electronics & Electricals"
           h1="B2B Lead Generation Agency for Electronics and Electricals Companies"
+          h1Accent="Electronics and Electricals"
           h2="Connect With OEMs and Technical Buyers to Accelerate Growth"
           body="Electronics and electricals companies sell into fast-moving, competitive supply chains where reaching the right OEM, procurement, and technical buyers is critical. We help you generate qualified leads, engage high-value accounts, and build a predictable sales pipeline through targeted outreach and data-driven strategies."
           ctaLabel="Get More Electronics Opportunities"

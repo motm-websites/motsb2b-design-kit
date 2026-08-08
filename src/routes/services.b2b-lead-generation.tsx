@@ -155,6 +155,7 @@ function LeadGenerationPage() {
         <ServiceHero
           eyebrow="B2B Lead Generation · India"
           h1="Top B2B Lead Generation Services in India"
+          h1Accent="B2B Lead Generation"
           h2="Find the Right Sales Prospects and Improve Conversion Rates"
           body="Finding the right buyers shouldn't be difficult. We research, verify, and connect you with decision-makers who genuinely match your ideal customer profile, helping your team build a stronger, more predictable sales pipeline."
           ctaLabel="Get Qualified Leads"

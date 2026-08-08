@@ -136,6 +136,7 @@ function MarketResearchPage() {
         <ServiceHero
           eyebrow="Market Research · India"
           h1="Top Market Research & Account Mapping Services in India"
+          h1Accent="Market Research & Account Mapping"
           h2="Target the Right Accounts With Data, Not Guesswork"
           body="Growth starts with knowing exactly who to target. We research your market, map high-value accounts, and identify the decision-makers who matter—so your sales and marketing efforts focus only on the opportunities most likely to convert."
           ctaLabel="Map My Market"

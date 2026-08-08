@@ -137,6 +137,7 @@ function ManufacturingPage() {
         <IndustryHero
           eyebrow="Manufacturing & Industrial Machinery"
           h1="India's Leading B2B Lead Generation Agency for Manufacturing and Industrial Machinery Companies"
+          h1Accent="Manufacturing and Industrial Machinery"
           h2="Transform Your Manufacturing and Industrial Machinery Business With Data-Driven Marketing and Sales Growth Strategies"
           body="Manufacturing and Industrial Machinery Companies face complex B2B buying processes with multiple decision-makers and longer sales cycles. We help manufacturers and engineers generate qualified leads, reach the right accounts, and build a predictable sales pipeline through targeted B2B lead generation, account-based marketing, and data-driven strategies."
           ctaLabel="Get More B2B Manufacturing and Industrial Machinery Opportunities"

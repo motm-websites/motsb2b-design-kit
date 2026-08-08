@@ -130,6 +130,7 @@ function PumpsValvesCompressorsPage() {
         <IndustryHero
           eyebrow="Pumps, Valves & Compressors"
           h1="B2B Growth Solutions for Pumps, Valves and Compressors Companies"
+          h1Accent="Pumps, Valves and Compressors"
           h2="Reach the Right Industrial Buyers and Build a Predictable Pipeline"
           body="We help pumps, valves, and compressor manufacturers connect with the industrial buyers, EPC contractors, and OEMs who drive demand—turning targeted outreach into a steady flow of qualified sales opportunities."
           ctaLabel="Find New Business Opportunities"

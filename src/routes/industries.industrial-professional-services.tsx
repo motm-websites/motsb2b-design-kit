@@ -137,6 +137,7 @@ function IndustrialProfessionalServicesPage() {
         <IndustryHero
           eyebrow="Industrial & Professional Services"
           h1="B2B Lead Generation Agency for Industrial and Professional Services Companies"
+          h1Accent="Industrial and Professional Services"
           h2="Build Authority and a Predictable Pipeline for Your Services Business"
           body="Industrial and professional services firms win business on trust, expertise, and relationships—but reaching the right decision-makers consistently is a challenge. We help services companies generate qualified leads, build authority in their space, and create a predictable pipeline through targeted outreach, account-based marketing, and digital visibility."
           ctaLabel="Get More Services Opportunities"

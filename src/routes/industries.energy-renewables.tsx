@@ -110,6 +110,7 @@ function EnergyRenewablesPage() {
         <IndustryHero
           eyebrow="Energy & Renewables"
           h1="B2B Lead Generation Agency for Energy and Renewables Companies"
+          h1Accent="Energy and Renewables"
           h2="Power Your Pipeline With Qualified Energy Sector Opportunities"
           body="The energy and renewables sector moves fast, but its buying cycles are complex—spanning developers, EPC contractors, utilities, and government-linked stakeholders. We help energy companies reach these decision-makers, build a qualified pipeline, and win projects through targeted lead generation, account-based marketing, and market intelligence."
           ctaLabel="Get More Energy Sector Opportunities"

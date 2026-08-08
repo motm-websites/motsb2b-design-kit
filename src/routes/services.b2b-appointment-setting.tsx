@@ -126,6 +126,7 @@ function AppointmentSettingPage() {
         <ServiceHero
           eyebrow="Appointment Setting · India"
           h1="Top B2B Appointment Setting Services in India"
+          h1Accent="B2B Appointment Setting"
           h2="Turn Qualified Prospects into Sales Meetings"
           body="We help you book more qualified meetings with the right decision-makers by connecting you with prospects who genuinely match your ideal customer profile. Our targeted outreach and lead qualification process ensure your sales team spends less time chasing unqualified leads and more time having meaningful conversations that drive revenue and long-term business growth."
           ctaLabel="Book Qualified Meetings"

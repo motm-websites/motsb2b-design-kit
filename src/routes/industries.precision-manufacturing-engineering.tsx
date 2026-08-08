@@ -111,6 +111,7 @@ function PrecisionManufacturingPage() {
         <IndustryHero
           eyebrow="Precision Manufacturing & Engineering"
           h1="B2B Lead Generation Agency for Precision Manufacturing and Engineering Companies"
+          h1Accent="Precision Manufacturing and Engineering"
           h2="Win High-Value Engineering Contracts With Data-Driven Sales Growth"
           body="Precision manufacturing and engineering firms sell to technically demanding buyers across long, specification-driven purchase cycles. We help you reach the right technical and procurement decision-makers, build a qualified pipeline, and win high-value contracts through targeted lead generation, account-based marketing, and precise market research."
           ctaLabel="Get More Engineering Opportunities"

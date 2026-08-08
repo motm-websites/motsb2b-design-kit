@@ -137,6 +137,7 @@ function SalesOutsourcingPage() {
         <ServiceHero
           eyebrow="Sales Outsourcing · India"
           h1="Top Sales Outsourcing Services in India"
+          h1Accent="Sales Outsourcing"
           h2="Scale Your Sales Team Without the Overhead"
           body="Building an in-house sales team takes time, budget, and constant management. We give you experienced B2B sales professionals who work as an extension of your business—handling prospecting, qualification, follow-ups, and pipeline management so your team can focus on closing revenue."
           ctaLabel="Build My Sales Engine"
