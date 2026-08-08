@@ -438,3 +438,29 @@ export function ServiceFaqs({
   );
 }
 
+
+/* ------------------------------------------------------------- PROSE --- */
+
+/** Narrative intro / closing block: optional heading plus body paragraphs. */
+export function ServiceProse({
+  title,
+  paragraphs,
+}: {
+  title?: string;
+  paragraphs: string[];
+}) {
+  return (
+    <Section>
+      <Rise>
+        <GlassCard hover={false} className="flex flex-col gap-5 p-10 md:p-14">
+          {title ? <h2 className="max-w-3xl text-balance">{title}</h2> : null}
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 40)} className="max-w-4xl text-[1.0625rem] text-text-body">
+              {p}
+            </p>
+          ))}
+        </GlassCard>
+      </Rise>
+    </Section>
+  );
+}
