@@ -113,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "MOTSB2B",
-          url: "/",
+          url: "https://glass-foundation.lovable.app/",
           description:
             "Targeted B2B lead generation, appointment setting, and sales execution across India.",
         }),

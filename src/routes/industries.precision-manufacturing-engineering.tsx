@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { IndustryDepth } from "@/components/industry/depth";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   IndustryCardGrid,
@@ -15,7 +17,7 @@ const TITLE =
   "B2B Lead Generation for Precision Manufacturing and Engineering Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for precision manufacturing and engineering firms in India. Reach technical decision-makers and build a predictable sales pipeline.";
-const PATH = "/industries/precision-manufacturing-engineering";
+const PATH = "https://glass-foundation.lovable.app/industries/precision-manufacturing-engineering";
 
 const HOW_WE_HELP = [
   {
@@ -82,7 +84,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {
@@ -104,9 +106,9 @@ export const Route = createFileRoute("/industries/precision-manufacturing-engine
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -170,7 +172,11 @@ function PrecisionManufacturingPage() {
           imageAlt="Reviewing precision engineering campaign results with a client team — Precision Manufacturing & Engineering — MOTSB2B"
         />
 
+        <IndustryDepth current="/industries/precision-manufacturing-engineering" />
+
         <IndustryFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <RelatedLinks current="/industries/precision-manufacturing-engineering" />
 
         <IndustryFinalCta
           heading="Discuss Your Growth Opportunities With Our Experts"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -19,7 +20,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 const TITLE = "B2B Lead Generation Services | India | MOTSB2B";
 const DESCRIPTION =
   "Get more qualified B2B leads through targeted outreach, verified prospect data, and personalized campaigns designed to grow your pipeline.";
-const PATH = "/services/b2b-lead-generation";
+const PATH = "https://glass-foundation.lovable.app/services/b2b-lead-generation";
 
 const CHIPS = [
   "ICP definition",
@@ -123,7 +124,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 
@@ -146,9 +147,9 @@ export const Route = createFileRoute("/services/b2b-lead-generation")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -229,6 +230,8 @@ function LeadGenerationPage() {
             </GlassCard>
           </Rise>
         </Section>
+
+        <RelatedLinks current="/services/b2b-lead-generation" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -16,7 +17,7 @@ import {
 const TITLE = "Digital Visibility & Authority Support in India | MOTSB2B";
 const DESCRIPTION =
   "Build B2B digital visibility and authority in India with SEO, content, LinkedIn, and thought leadership that attracts qualified inbound demand.";
-const PATH = "/services/digital-visibility-authority";
+const PATH = "https://glass-foundation.lovable.app/services/digital-visibility-authority";
 
 const INTRO = [
   "By the time a B2B buyer contacts a supplier, most of their evaluation is already done. They have searched, read, compared, and formed a shortlist — often without speaking to anyone. If your business is not visible and credible during that research, you are excluded from the decision before it is made.",
@@ -124,7 +125,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {
@@ -146,9 +147,9 @@ export const Route = createFileRoute("/services/digital-visibility-authority")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -208,6 +209,8 @@ function DigitalVisibilityPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/digital-visibility-authority" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

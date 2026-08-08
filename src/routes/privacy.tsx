@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/layout/legal-page";
 const TITLE = "Privacy Policy | MOTSB2B";
 const DESCRIPTION =
   "Read the MOTSB2B Privacy Policy explaining how we collect, use, and protect personal data across our website and services.";
-const PATH = "/privacy";
+const PATH = "https://glass-foundation.lovable.app/privacy";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -15,9 +15,9 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
   }),

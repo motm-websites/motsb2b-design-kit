@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { IndustryDepth } from "@/components/industry/depth";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   IndustryCardGrid,
@@ -15,7 +17,7 @@ import {
 const TITLE = "B2B Lead Generation for Packaging Equipment Companies | MOTSB2B";
 const DESCRIPTION =
   "Generate qualified B2B leads for packaging equipment manufacturers in India. Reach FMCG, pharma, and industrial buyers to grow a predictable pipeline.";
-const PATH = "/industries/packaging-equipment";
+const PATH = "https://glass-foundation.lovable.app/industries/packaging-equipment";
 
 const ROLES = [
   {
@@ -105,7 +107,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {
@@ -127,9 +129,9 @@ export const Route = createFileRoute("/industries/packaging-equipment")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -197,7 +199,11 @@ function PackagingEquipmentPage() {
           imageAlt="Reviewing packaging equipment campaign results with a client team — Packaging Equipment — MOTSB2B"
         />
 
+        <IndustryDepth current="/industries/packaging-equipment" />
+
         <IndustryFaqs title="Frequently Asked Questions" items={FAQS} />
+
+        <RelatedLinks current="/industries/packaging-equipment" />
 
         <IndustryFinalCta
           heading="Discuss Your Growth Opportunities With Our Experts"

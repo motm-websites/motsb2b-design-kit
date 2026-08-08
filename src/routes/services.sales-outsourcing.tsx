@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -18,7 +19,7 @@ import {
 const TITLE = "Sales Outsourcing Services in India | MOTSB2B";
 const DESCRIPTION =
   "Scale your sales with outsourced B2B sales professionals in India who manage prospecting, qualification, follow-ups, and pipeline growth.";
-const PATH = "/services/sales-outsourcing";
+const PATH = "https://glass-foundation.lovable.app/services/sales-outsourcing";
 
 const INTRO = [
   "Sales outsourcing gives you a working B2B sales function without the months of recruiting, training, and management that building one internally demands. You get experienced professionals, a defined process, and the tooling to run it — operating under your brand and reporting into your team.",
@@ -118,7 +119,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {
@@ -140,9 +141,9 @@ export const Route = createFileRoute("/services/sales-outsourcing")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -218,6 +219,8 @@ function SalesOutsourcingPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/sales-outsourcing" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

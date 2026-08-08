@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -15,7 +16,7 @@ import {
 const TITLE = "B2B Appointment Setting Services in India | Book Qualified Sales Meetings";
 const DESCRIPTION =
   "Generate qualified meetings with B2B appointment setting services in India. We connect with decision-makers, qualify prospects, and grow your sales pipeline.";
-const PATH = "/services/b2b-appointment-setting";
+const PATH = "https://glass-foundation.lovable.app/services/b2b-appointment-setting";
 
 const INTRO = [
   "B2B appointment setting is the work of turning a target account list into confirmed conversations with people who can actually buy. For most B2B companies in India the bottleneck is not interest in the market — it is the time and discipline required to research accounts, reach the right person, and follow up consistently until a meeting is agreed.",
@@ -107,7 +108,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 
@@ -130,9 +131,9 @@ export const Route = createFileRoute("/services/b2b-appointment-setting")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -187,6 +188,8 @@ function AppointmentSettingPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/b2b-appointment-setting" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

@@ -9,7 +9,7 @@ import { ServiceFinalCta } from "@/components/service/sections";
 const TITLE = "In-House vs Freelancers vs MOTSB2B | B2B Growth Model Comparison";
 const DESCRIPTION =
   "Building a B2B pipeline can be done in different ways. Compare in-house teams, freelancers, and MOTSB2B on setup time, cost, expertise, scalability, and accountability.";
-const PATH = "/model-comparison";
+const PATH = "https://glass-foundation.lovable.app/model-comparison";
 
 const COLUMNS = ["Factor", "In-House Team", "Freelancers", "MOTSB2B"];
 
@@ -26,7 +26,7 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MOTSB2B",
-  url: "/",
+  url: "https://glass-foundation.lovable.app/",
   description: DESCRIPTION,
 };
 
@@ -39,9 +39,9 @@ export const Route = createFileRoute("/model-comparison")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(ORGANIZATION_SCHEMA) }],

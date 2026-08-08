@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -16,7 +17,7 @@ import {
 const TITLE = "Account-Based Marketing Services in India | MotSB2B";
 const DESCRIPTION =
   "Grow your B2B pipeline with ABM services in India. Identify target accounts, engage decision-makers, and launch personalized campaigns that drive growth.";
-const PATH = "/services/account-based-marketing";
+const PATH = "https://glass-foundation.lovable.app/services/account-based-marketing";
 
 const INTRO = [
   "Account-based marketing flips traditional demand generation on its head. Instead of casting a wide net and hoping the right companies respond, ABM starts with a defined list of high-value accounts and builds marketing and sales around winning those specific organisations.",
@@ -104,7 +105,7 @@ const SERVICE_SCHEMA = {
   provider: {
     "@type": "Organization",
     name: "MOTSB2B",
-    url: "/",
+    url: "https://glass-foundation.lovable.app/",
   },
 };
 
@@ -127,9 +128,9 @@ export const Route = createFileRoute("/services/account-based-marketing")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -193,6 +194,8 @@ function AccountBasedMarketingPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/account-based-marketing" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"

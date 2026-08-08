@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import {
   ServiceCardGrid,
@@ -16,7 +17,7 @@ import {
 const TITLE = "Market Research & Account Mapping Services in India | MOTSB2B";
 const DESCRIPTION =
   "Data-driven B2B market research and account mapping in India to identify high-value accounts, decision-makers, and growth opportunities.";
-const PATH = "/services/market-research-account-mapping";
+const PATH = "https://glass-foundation.lovable.app/services/market-research-account-mapping";
 
 const INTRO = [
   "Market research and account mapping answer the two questions that decide whether a B2B sales effort succeeds: which companies are genuinely worth pursuing, and who inside them influences the decision. Without that clarity, even a well-run outreach programme spends most of its energy on accounts that were never going to buy.",
@@ -124,7 +125,7 @@ const SERVICE_SCHEMA = {
   description: DESCRIPTION,
   areaServed: "IN",
   url: PATH,
-  provider: { "@type": "Organization", name: "MOTSB2B", url: "/" },
+  provider: { "@type": "Organization", name: "MOTSB2B", url: "https://glass-foundation.lovable.app/" },
 };
 
 const FAQ_SCHEMA = {
@@ -146,9 +147,9 @@ export const Route = createFileRoute("/services/market-research-account-mapping"
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PATH },
-      { property: "og:image", content: "/og-default.png" },
+      { property: "og:image", content: "https://glass-foundation.lovable.app/og-default.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/og-default.png" },
+      { name: "twitter:image", content: "https://glass-foundation.lovable.app/og-default.png" },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -209,6 +210,8 @@ function MarketResearchPage() {
         <ServiceFaqs title="Frequently Asked Questions" items={FAQS} />
 
         <ServiceProse title="Why It Matters" paragraphs={CLOSING} />
+
+        <RelatedLinks current="/services/market-research-account-mapping" />
 
         <ServiceFinalCta
           heading="Book a Growth Consultation"
